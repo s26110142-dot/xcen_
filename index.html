@@ -170,14 +170,14 @@
                     網頁程式設計作品集 / Web Development Portfolio
                 </p>
 
-                <!-- Progress Meter (更新為 5 / 16 TASKS，進度條改為 w-[31.25%]) -->
+                <!-- Progress Meter (更新為 6 / 16 TASKS，進度條改為 w-[37.5%]) -->
                 <div class="w-full max-w-xs mx-auto bg-white/[0.04] p-1.5 rounded-xl border border-white/5">
                     <div class="flex justify-between text-[11px] font-mono text-gray-400 mb-1 px-1">
                         <span>COMPLETED</span>
-                        <span class="text-sky-400 font-semibold">5 / 16 TASKS</span>
+                        <span class="text-sky-400 font-semibold">6 / 16 TASKS</span>
                     </div>
                     <div class="w-full bg-black/40 h-1.5 rounded-full overflow-hidden">
-                        <div class="bg-gradient-to-r from-sky-400 to-emerald-400 h-full rounded-full w-[31.25%] transition-all duration-1000"></div>
+                        <div class="bg-gradient-to-r from-sky-400 to-emerald-400 h-full rounded-full w-[37.5%] transition-all duration-1000"></div>
                     </div>
                 </div>
             </div>
@@ -276,7 +276,7 @@
                     </div>
                 </a>
 
-                <!-- BUTTONS 4 TO 16 WILL BE DYNAMICALLY INJECTED (WEEK 5 & WEEK 6 UNLOCKED) -->
+                <!-- BUTTONS 4 TO 16 WILL BE DYNAMICALLY INJECTED (WEEK 5, 6 & 7 UNLOCKED) -->
 
             </div>
         </section>
@@ -288,7 +288,7 @@
         <p class="mt-1 text-gray-600">DESIGNED WITH MINIMALIST ELEGANCE</p>
     </footer>
 
-    <!-- JavaScript to generate Week 4 to Week 16 buttons (Week 5 & Week 6 Unlocked) -->
+    <!-- JavaScript to generate Week 4 to Week 16 buttons (Week 5, 6 & 7 Unlocked) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const grid = document.getElementById('quest-grid');
@@ -303,13 +303,18 @@
                     href: 'w6/index.html',
                     title: 'Week 6 - 課程作品',
                     desc: '第六週網頁程式設計實作作品。'
+                },
+                7: {
+                    href: 'w7/index.html',
+                    title: 'Week 7 - 課程作品',
+                    desc: '第七週網頁程式設計實作作品。'
                 }
             };
 
             for (let i = 4; i <= 16; i++) {
                 const weekNum = i < 10 ? `0${i}` : `${i}`;
 
-                // 已解鎖的週次 (Week 5 & Week 6)
+                // 已解鎖的週次 (Week 5, 6 & 7)
                 if (unlockedMeta[i]) {
                     const unlockedCard = document.createElement('a');
                     unlockedCard.href = unlockedMeta[i].href;
