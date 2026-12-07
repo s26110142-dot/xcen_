@@ -151,13 +151,12 @@
 </head>
 <body class="bg-zinc-950 text-zinc-100 overflow-hidden select-none font-sans">
 
-  <!-- ==================== 1. 全螢幕地圖容器 ==================== -->
+  <!-- 1. 全螢幕地圖容器 -->
   <div id="map"></div>
 
-  <!-- ==================== 2. 登入遮罩 (Modal) ==================== -->
+  <!-- 2. 登入遮罩 (Modal) -->
   <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
     <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-7 shadow-2xl text-center">
-      <!-- 貓咪圖示徽章 -->
       <div class="mx-auto mb-4 w-16 h-16 rounded-full bg-white text-zinc-900 flex items-center justify-center shadow-lg">
         <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 3c-1.5 0-2.9.3-4.1.9L5.2 2.2c-.5-.3-1.2 0-1.3.6l-.7 3.6C2.4 7.7 2 9.3 2 11c0 5 4.5 9 10 9s10-4 10-9c0-1.7-.4-3.3-1.2-4.6l-.7-3.6c-.1-.6-.8-.9-1.3-.6l-2.7 1.7C14.9 3.3 13.5 3 12 3zm-3.5 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3.5 3.5c1.1 0 2 .6 2 1.2 0 .5-.9 1.3-2 1.3s-2-.8-2-1.3c0-.6.9-1.2 2-1.2z"/>
@@ -187,7 +186,7 @@
     </div>
   </div>
 
-  <!-- ==================== 3. 頂部懸浮控制列 ==================== -->
+  <!-- 3. 頂部懸浮控制列 -->
   <header id="topBar" class="hidden fixed top-4 left-4 right-4 z-30 flex items-center justify-between bg-zinc-900/90 backdrop-blur-md border border-zinc-800 px-4 py-2.5 rounded-2xl shadow-xl">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-8 h-8 rounded-full bg-white text-zinc-900 flex items-center justify-center font-bold text-sm shrink-0">
@@ -208,31 +207,28 @@
     </button>
   </header>
 
-  <!-- ==================== 4. 底部懸浮控制列 ==================== -->
+  <!-- 4. 底部懸浮控制列 -->
   <footer id="bottomBar" class="hidden fixed bottom-6 left-4 right-4 z-30 flex flex-col items-center pointer-events-none">
     <div class="mb-2 px-3 py-1 rounded-full bg-zinc-900/85 border border-zinc-800 text-[11px] text-zinc-400 backdrop-blur-sm">
       點擊地圖任意處可微調打卡位置
     </div>
 
     <div class="flex items-center justify-center gap-3 pointer-events-auto">
-      <!-- 重新定位按鈕 -->
       <button id="relocateBtn" title="重新定位" class="cat-btn w-13 h-13 p-3.5 rounded-full flex items-center justify-center text-lg cursor-pointer">
         🎯
       </button>
 
-      <!-- 在此地自拍打卡按鈕 -->
       <button id="selfieTriggerBtn" class="cat-btn cat-ears px-6 py-3.5 rounded-full font-bold text-sm flex items-center gap-2 cursor-pointer">
         <span class="text-base">📸</span>
         <span>在此地自拍打卡</span>
         <span class="text-xs opacity-75">🐾</span>
       </button>
 
-      <!-- 隱藏的前鏡頭相機 Input -->
       <input id="cameraInput" type="file" accept="image/*" capture="user" class="hidden" />
     </div>
   </footer>
 
-  <!-- ==================== 5. 拍照預覽與發佈視窗 ==================== -->
+  <!-- 5. 拍照預覽與發佈視窗 -->
   <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
     <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 shadow-2xl">
       <div class="flex items-center justify-between mb-3">
@@ -281,7 +277,7 @@
     // =========================================================================
     let map = null;
     let currentUserMarker = null;
-    let currentLat = 25.033964; // 預設台北座標
+    let currentLat = 25.033964;
     let currentLng = 121.564468;
     let userName = "";
     let roomCode = "";
@@ -291,7 +287,6 @@
     let markersLayer = L.layerGroup();
     let lastPinsSignature = "";
 
-    // 套用主題名稱到介面
     document.title = `${APP_THEME_NAME} - SnapMap`;
     document.getElementById("appTitleDisplay").textContent = APP_THEME_NAME;
     document.getElementById("topAppTitle").textContent = APP_THEME_NAME;
@@ -323,7 +318,6 @@
         attributionControl: true
       }).setView([currentLat, currentLng], 15);
 
-      // 嚴格使用 OpenStreetMap 官方圖磚
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -331,7 +325,6 @@
 
       markersLayer.addTo(map);
 
-      // 建立使用者目前位置小藍點
       const posIcon = L.divIcon({
         className: "custom-pos-icon",
         html: '<div class="current-pos-dot"></div>',
@@ -344,13 +337,11 @@
         zIndexOffset: 1000
       }).addTo(map);
 
-      // 允許使用者點擊地圖任意位置手動微調打卡座標
       map.on("click", (e) => {
         updateCurrentPosition(e.latlng.lat, e.latlng.lng, false);
         showToast("📍 已微調打卡座標位置");
       });
 
-      // 監聽 Popup 關閉時清除自動輪播計時器
       map.on("popupclose", () => {
         if (activePopupInterval) {
           clearInterval(activePopupInterval);
@@ -359,9 +350,6 @@
       });
     }
 
-    // =========================================================================
-    // 更新目前座標並移動標記
-    // =========================================================================
     function updateCurrentPosition(lat, lng, panToMap = true) {
       currentLat = lat;
       currentLng = lng;
@@ -373,9 +361,6 @@
       }
     }
 
-    // =========================================================================
-    // 瀏覽器 GPS 定位
-    // =========================================================================
     function locateUser(showSuccessToast = true) {
       if (!navigator.geolocation) {
         showToast("⚠️ 瀏覽器不支援 GPS 定位，請點擊地圖選點");
@@ -414,27 +399,22 @@
       roomCode = roomVal;
       localStorage.setItem("snapmap_username", userName);
 
-      // 更新網址參數但不重新整理頁面
       const newUrl = new URL(window.location.href);
       newUrl.searchParams.set("room", roomCode);
       window.history.pushState({ room: roomCode }, "", newUrl.toString());
 
-      // 更新頂部資訊
       document.getElementById("roomBadge").textContent = `#${roomCode}`;
       document.getElementById("userBadge").textContent = userName;
 
-      // 切換介面顯示
       document.getElementById("loginModal").classList.add("hidden");
       document.getElementById("topBar").classList.remove("hidden");
       document.getElementById("bottomBar").classList.remove("hidden");
 
-      // 防呆要求：登入後呼叫 map.invalidateSize() 避免地圖灰屏
       setTimeout(() => {
         map.invalidateSize();
         locateUser(false);
       }, 150);
 
-      // 立即同步資料並啟動每 5 秒輪詢
       fetchPinsFromServer();
       if (syncTimer) clearInterval(syncTimer);
       syncTimer = setInterval(fetchPinsFromServer, 5000);
@@ -461,7 +441,6 @@
       locateUser(true);
     });
 
-    // 觸發前鏡頭自拍
     document.getElementById("selfieTriggerBtn").addEventListener("click", () => {
       document.getElementById("cameraInput").click();
     });
@@ -501,7 +480,6 @@
 
           selfieBase64 = canvas.toDataURL("image/jpeg", 0.75);
 
-          // 顯示預覽視窗
           document.getElementById("previewImage").src = selfieBase64;
           document.getElementById("captionInput").value = "";
           document.getElementById("previewModal").classList.remove("hidden");
@@ -509,7 +487,7 @@
         img.src = event.target.result;
       };
       reader.readAsDataURL(file);
-      e.target.value = ""; // 清空 input 以便重複拍照
+      e.target.value = "";
     });
 
     document.getElementById("cancelPreviewBtn").addEventListener("click", () => {
@@ -551,7 +529,7 @@
           showToast("🎉 美食打卡發佈成功！");
           document.getElementById("previewModal").classList.add("hidden");
           selfieBase64 = "";
-          lastPinsSignature = ""; // 強制刷新圖釘
+          lastPinsSignature = "";
           await fetchPinsFromServer();
         } else {
           showToast("⚠️ 上傳失敗，請稍後再試");
@@ -576,7 +554,6 @@
         const data = await response.json();
 
         if (data && data.success && Array.isArray(data.pins)) {
-          // 檢查資料是否有變動，避免正在看輪播時無故重繪閃爍
           const signature = JSON.stringify(data.pins.map(p => p.id || (p.timestamp + p.userName)));
           if (signature !== lastPinsSignature) {
             lastPinsSignature = signature;
@@ -611,7 +588,6 @@
       markersLayer.clearLayers();
       if (!pins.length) return;
 
-      // 依時間新到舊排序，讓最新照片在最前面
       const sortedPins = [...pins].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
       const groups = [];
 
@@ -662,7 +638,6 @@
 
         const marker = L.marker([group.lat, group.lng], { icon: customIcon });
 
-        // 建立獨立 Popup 實例並綁定輪播 DOM
         const popup = L.popup({
           maxWidth: 280,
           closeButton: true
@@ -694,10 +669,8 @@
         const container = document.createElement("div");
         container.className = "flex flex-col text-zinc-100 select-none";
 
-        // 阻擋點擊穿透到地圖
         L.DomEvent.disableClickPropagation(container);
 
-        // 頂部：暱稱與時間
         const header = document.createElement("div");
         header.className = "flex items-center justify-between mb-2 pr-4";
 
@@ -713,7 +686,6 @@
         header.appendChild(timeEl);
         container.appendChild(header);
 
-        // 中間：照片容器
         const imgBox = document.createElement("div");
         imgBox.className = "relative w-full h-48 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800 mb-2";
 
@@ -726,7 +698,6 @@
         };
         imgBox.appendChild(img);
 
-        // 頁碼指示器（多張時顯示）
         if (items.length > 1) {
           const counterBadge = document.createElement("div");
           counterBadge.className = "absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-[10px] text-white font-semibold";
@@ -736,13 +707,11 @@
 
         container.appendChild(imgBox);
 
-        // 心情留言
         const captionEl = document.createElement("p");
         captionEl.className = "text-xs text-zinc-200 bg-zinc-900/90 px-2.5 py-2 rounded-lg border border-zinc-800 break-words";
         captionEl.textContent = item.caption || "美味記憶打卡 🐾";
         container.appendChild(captionEl);
 
-        // 若超過 1 張照片，建立手動切換按鈕列
         if (items.length > 1) {
           const controls = document.createElement("div");
           controls.className = "flex items-center justify-between gap-2 mt-2.5";
@@ -787,7 +756,6 @@
         }
       }
 
-      // 初次設定內容並啟動每 2.5 秒自動輪播
       popup.setContent(buildPopupDom(currentIndex));
       resetAutoSlide();
     }
