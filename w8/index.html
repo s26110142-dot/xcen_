@@ -196,6 +196,35 @@
     padding: 8px 10px;
   }
 
+  /* 自由選擇主題標籤列 */
+  .theme-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .theme-tabs::-webkit-scrollbar { display: none; }
+
+  .theme-chip {
+    flex-shrink: 0;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink-brown);
+    background: var(--card-white);
+    color: var(--ink-brown);
+    cursor: pointer;
+    box-shadow: 1px 2px 0 rgba(78, 59, 49, 0.14);
+  }
+  .theme-chip.active {
+    background: var(--retro-butter);
+    box-shadow: 1px 2px 0 var(--ink-brown);
+  }
+
   .btn {
     font-family: inherit;
     font-weight: 700;
@@ -221,7 +250,7 @@
     border: 1.5px dashed var(--ink-brown);
     border-radius: 12px;
     padding: 8px 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .status-pill.rest { background: #ffe4e4; color: var(--retro-rose); }
@@ -533,7 +562,7 @@
 
   <main class="page active" id="page-home">
     <div class="hero-banner">
-      <p>一起完成一件再解鎖下一張 · 每日上限 15 件 💌</p>
+      <p>自由挑主題 · 完成一件再解鎖下一張 · 日限 15 件 💌</p>
       <div class="progress-wrap">
         <span id="homeDoneText">0 / 1000</span>
         <div class="progress-bar"><div class="progress-fill" id="homeProgressFill"></div></div>
@@ -598,11 +627,20 @@
     </div>
 
     <div class="home-footer-note" id="homeFooterNote">
-      💡 先點左上角「🪙 今日刮刮樂」刮開第 1 張卡片吧！
+      💡 點「🪙 今日刮刮樂」可以自由選擇今天想吃東西、手作還是拍日常喔！
     </div>
   </main>
 
   <section class="page" id="page-play">
+    <!-- 自由選擇主題標籤 -->
+    <div class="theme-tabs" id="themeTabs">
+      <button class="theme-chip active" data-theme="all">✨ 全部隨機</button>
+      <button class="theme-chip" data-theme="吃的探險">🍜 吃東西</button>
+      <button class="theme-chip" data-theme="一起手作">🎨 一起手作</button>
+      <button class="theme-chip" data-theme="拍小日常">📸 拍小日常</button>
+      <button class="theme-chip" data-theme="玩的體驗">🎡 玩的</button>
+      <button class="theme-chip" data-theme="浪漫日常">💌 浪漫</button>
+    </div>
     <div class="status-pill" id="playStatus">🎯 完成這張才會解鎖下一張喔！</div>
     <div class="polaroid-box" id="heroCard"></div>
   </section>
@@ -635,24 +673,23 @@
       <label>🎀 挑選圖示</label>
       <div class="emoji-row" id="emojiRow">
         <span class="emoji-chip selected">💖</span>
-        <span class="emoji-chip">🍰</span>
-        <span class="emoji-chip">✈️</span>
+        <span class="emoji-chip">🍜</span>
+        <span class="emoji-chip">🎨</span>
         <span class="emoji-chip">📸</span>
         <span class="emoji-chip">🎡</span>
-        <span class="emoji-chip">🐶</span>
-        <span class="emoji-chip">🏡</span>
+        <span class="emoji-chip">🌄</span>
+        <span class="emoji-chip">✈️</span>
         <span class="emoji-chip">💍</span>
       </div>
       <label>✍️ 必做內容</label>
-      <input type="text" id="newTaskInput" maxlength="30" placeholder="例如：一起去看極光、養一隻貓..." />
+      <input type="text" id="newTaskInput" maxlength="30" placeholder="例如：一起去做陶藝、拍牽手影子..." />
       <label>🏷️ 分類</label>
       <select id="newTaskCat">
-        <option value="專屬心願">專屬心願</option>
-        <option value="甜蜜日常">甜蜜日常</option>
-        <option value="浪漫儀式">浪漫儀式</option>
-        <option value="居家時光">居家時光</option>
-        <option value="戶外冒險">戶外冒險</option>
-        <option value="旅行探索">旅行探索</option>
+        <option value="吃的探險">吃的探險</option>
+        <option value="一起手作">一起手作</option>
+        <option value="拍小日常">拍小日常</option>
+        <option value="玩的體驗">玩的體驗</option>
+        <option value="浪漫日常">浪漫日常</option>
       </select>
       <button class="btn btn-butter" id="confirmAddBtn" style="width:100%; margin-top:14px;">加入清單 ✨</button>
     </div>
@@ -663,7 +700,7 @@
   <div class="modal-sheet">
     <h3 id="modalTitle">#0001</h3>
     <div class="upload-box" id="uploadBox">
-      <div style="font-size:12.5px; font-weight:700;">📷 點擊拍照 / 上傳合照</div>
+      <div style="font-size:12.5px; font-weight:700;">📷 點擊拍照 / 上傳合照或日常照</div>
       <input type="file" id="photoInput" accept="image/*" style="display:none;" />
       <img id="uploadPreview" class="upload-preview" alt="預覽" />
     </div>
@@ -690,7 +727,7 @@
       </div>
       <div>
         <label>🧾 備註</label>
-        <input type="text" id="diaryCostNote" maxlength="12" placeholder="例如：鬆餅＋飲料" />
+        <input type="text" id="diaryCostNote" maxlength="12" placeholder="例如：陶藝課＋飲料" />
       </div>
     </div>
     <label>💌 心得短句</label>
@@ -712,11 +749,11 @@
 
 <script>
   const CATEGORIES = [
-    { name: "甜蜜日常", emoji: "🍰", actions: ["一起吃", "去巷口找", "親手準備", "週末去買", "散步去吃", "互相餵食", "公園分享", "下雨天吃", "打卡隱藏", "挑戰大份"], targets: ["草莓鬆餅", "熱騰騰拉麵", "古早味紅豆餅", "手工布丁", "雙人早午餐", "香濃熱可可", "剛出爐可頌", "夜市鹽酥雞", "抹茶冰淇淋", "暖胃小火鍋", "手作飯糰", "現烤雞蛋糕", "千層蛋糕", "冰涼西瓜汁", "台式鐵板燒", "濃郁起司塔", "手工水餃", "珍珠鮮奶茶", "韓式炸雞", "甜蜜糖葫蘆"] },
-    { name: "浪漫儀式", emoji: "💌", actions: ["為彼此寫", "紀念日準備", "互送一份", "一起拍", "夕陽下完成", "睡前交換", "把對方畫進", "為對方錄", "一起收藏", "星空下許"], targets: ["手寫小情書", "人生四格", "愛情歌單", "底片合照", "無名花束", "十個優點", "時空膠囊", "情侶對戒", "Q版頭像", "早安語音", "拍立得牆", "專屬暗號", "燭光晚餐", "第一印象", "年度總結", "手寫明信片", "香氛蠟燭", "情侶吊飾", "願望清單", "幸福誓言"] },
-    { name: "居家時光", emoji: "🛋️", actions: ["窩沙發一起", "週末賴床", "關掉手機", "播輕音樂", "點香氛蠟燭", "穿居家服", "在地毯上", "下雨天在家", "合力在廚房", "睡前十分鐘"], targets: ["看經典電影", "拼千片拼圖", "合作打電玩", "揉麵做披薩", "互相敷臉", "互幫按摩", "念故事書", "組迷你積木", "學雙人舞", "調特調飲料", "烤餅乾甜點", "整理舊照片", "種小多肉", "畫夢想小家", "煮關東煮", "玩桌遊對決", "唱雙人KTV", "曬被聞陽光", "做雙人伸展", "聊到睡著"] },
-    { name: "戶外冒險", emoji: "🚲", actions: ["好天氣去", "牽著手去", "騎單車去", "趁微風去", "清晨出發去", "帶相機去", "隨意散步去", "假日午後去", "穿情侶裝去", "鼓起勇氣去"], targets: ["河濱吹風", "草原野餐", "山頂看夜景", "海邊踏浪", "植物園漫步", "水族館看魚", "坐摩天輪", "美術館看展", "文創市集", "果園採草莓", "山林看星星", "老街放天燈", "打保齡球", "動物園看企鵝", "花海拍美照", "夜市套圈圈", "滑冰場牽手", "森林健行", "踩天鵝船", "追流星雨"] },
-    { name: "旅行探索", emoji: "✈️", actions: ["兩天一夜去", "搭火車去", "說走就走去", "存錢規劃去", "陌生小鎮", "帶行李箱去", "異地街頭", "早起去當地", "旅途最後天", "把足跡留在"], targets: ["海景民宿", "溫泉鄉泡湯", "古色老茶館", "離島看大海", "跨年看煙火", "傳統早市", "寄明信片", "海岸公路", "異國美食", "高山看日出", "獨立書店", "懷舊車站", "港口吃海鮮", "季節賞楓", "櫻花大道", "人氣咖啡館", "歷史古蹟", "露天電影", "收集紀念章", "環島地圖"] }
+    { name: "吃的探險", emoji: "🍜", actions: ["一起去吃", "排隊打卡", "雨天分享", "半夜偷吃", "散步去找", "互相餵食", "點滿整桌", "找巷弄", "週末早起吃", "挑戰大份"], targets: ["草莓鬆餅", "濃郁拉麵", "古早味紅豆餅", "手工焦糖布丁", "雙人早午餐", "香濃熱可可", "剛出爐可頌", "夜市鹽酥雞", "抹茶冰淇淋", "暖胃小火鍋", "手作三角飯糰", "現烤雞蛋糕", "法式千層蛋糕", "冰涼西瓜汁", "台式鐵板燒", "半熟起司塔", "爆汁手工水餃", "珍珠鮮奶茶", "韓式炸雞", "甜蜜糖葫蘆"] },
+    { name: "一起手作", emoji: "🎨", actions: ["一起手作", "從零完成", "互送彼此的", "週末在家做", "報名課程做", "慢慢揉捏", "用心繪製", "合力完成", "寫上名字的", "拍照紀錄"], targets: ["手拉坏陶藝杯", "銀戒情侶對戒", "香氛大豆蠟燭", "簇絨地毯Tufting", "雙人似顏繪", "奶油風餅乾", "手作披薩", "琉璃串珠手鍊", "永生花小盆栽", "微景觀生態瓶", "手縫皮革鑰匙圈", "壓花書籤", "拼一千片拼圖", "組迷你積木屋", "手沖咖啡拉花", "捏可愛黏土公仔", "彩繪帆布托特包", "手工造型肥皂", "寫真剪貼手札", "自製芒果冰淇淋"] },
+    { name: "拍小日常", emoji: "📸", actions: ["隨手拍下", "對鏡拍一張", "牽手合影", "用底片拍", "偷拍對方", "比愛心拍", "背影合照", "設成桌布的", "黃昏去拍", "笑著拍下"], targets: ["地上兩道影子", "早餐乾杯畫面", "剛起床亂髮", "搭車靠肩睡覺", "雨天共撐一傘", "超市推車背影", "咖啡拉花特寫", "海邊粉色夕陽", "高山日出雲海", "城市百萬夜景", "老街紅燈籠", "櫻花樹下步道", "湖面靜謐倒影", "牽手逛夜市", "剛剪的新髮型", "貓咪睡著瞬間", "街角可愛看板", "電梯對鏡自拍", "廚房做菜背影", "人生四格合照"] },
+    { name: "玩的體驗", emoji: "🎡", actions: ["一起去玩", "假日衝去", "笑到流淚", "挑戰雙人", "牽著手去", "熱血體驗", "穿情侶裝去", "比誰最厲害", "放鬆去玩", "預約一次"], targets: ["夾娃娃機", "遊樂園雲霄飛車", "室內保齡球", "溜冰場滑冰", "夜市套圈圈", "射氣球遊戲", "密室逃脫", "雙人賽車電玩", "湯姆熊投籃", "海水浴場踏浪", "踩雙人天鵝船", "動物園看企鵝", "水族館看水母", "卡拉OK對唱", "貓咪咖啡廳", "桌遊對決", "坐摩天輪", "騎協力腳踏車", "打羽球流汗", "逛文創市集"] },
+    { name: "浪漫日常", emoji: "💌", actions: ["窩在一起", "睡前完成", "紀念日準備", "關掉手機", "交換彼此", "輕聲說出", "一起收藏", "播輕音樂", "賴床完成", "寫下彼此"], targets: ["手寫小情書", "專屬愛情歌單", "十個優點清單", "一年時空膠囊", "早安晚安語音", "無名小花束", "拍立得回憶牆", "專屬小暗號", "燭光晚餐", "第一印象筆記", "年度戀愛總結", "旅途明信片", "未來夢想藍圖", "互相敷面膜", "互幫肩頸按摩", "看經典愛情片", "聽雨聲聊到睡", "交換舊照片故事", "幸福小誓言", "睡前大擁抱"] }
   ];
 
   const CHEERS = [
@@ -745,22 +782,30 @@
   };
   const getCurMonth = () => getToday().slice(0, 7);
 
-  let state = JSON.parse(localStorage.getItem("couple_9grid_state_v1") || "{}");
-  let customTasks = JSON.parse(localStorage.getItem("couple_9grid_custom_v1") || "[]");
+  let state = JSON.parse(localStorage.getItem("couple_9grid_state_v3") || "{}");
+  let customTasks = JSON.parse(localStorage.getItem("couple_9grid_custom_v3") || "[]");
   let editingId = null;
   let pendingPhoto = "";
   let selectedEmoji = "💖";
   let activeMonth = getCurMonth();
+  let selectedTheme = "all";
   let cheerTimer = null;
 
   const allTasks = () => [...BASE_TASKS, ...customTasks];
   const todayDone = () => Object.values(state).filter(r => r?.completed && r.completedDay === getToday()).length;
-  const activeTask = () => allTasks().find(t => !state[t.id]?.completed) || null;
+
+  // 依據目前自由選擇的主題找出下一張未完成卡片
+  const activeTask = () => {
+    const pool = selectedTheme === "all"
+      ? allTasks()
+      : allTasks().filter(t => t.category === selectedTheme);
+    return pool.find(t => !state[t.id]?.completed) || null;
+  };
 
   const save = () => {
     try {
-      localStorage.setItem("couple_9grid_state_v1", JSON.stringify(state));
-      localStorage.setItem("couple_9grid_custom_v1", JSON.stringify(customTasks));
+      localStorage.setItem("couple_9grid_state_v3", JSON.stringify(state));
+      localStorage.setItem("couple_9grid_custom_v3", JSON.stringify(customTasks));
     } catch (e) { alert("儲存空間已滿，建議移除部分舊照片！"); }
     updateHome();
   };
@@ -789,6 +834,16 @@
 
   document.getElementById("backHomeBtn").addEventListener("click", () => goPage("home"));
   document.querySelectorAll(".grid-tile[data-go]").forEach(el => el.addEventListener("click", () => goPage(el.dataset.go)));
+
+  // 切換自由選擇主題
+  document.querySelectorAll("#themeTabs .theme-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#themeTabs .theme-chip").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active");
+      selectedTheme = btn.dataset.theme;
+      renderPlay();
+    });
+  });
 
   document.getElementById("tileCheerBtn").addEventListener("click", () => {
     const [h, m] = CHEERS[Math.floor(Math.random() * CHEERS.length)];
@@ -820,7 +875,7 @@
     document.getElementById("homePctText").textContent = `${pct}%`;
 
     const act = activeTask();
-    document.getElementById("tileActiveNo").textContent = td >= DAILY_LIMIT ? "明日再來" : (act ? `#${String(act.id).padStart(4, "0")}` : "已全完成");
+    document.getElementById("tileActiveNo").textContent = td >= DAILY_LIMIT ? "明日再來" : (act ? `#${String(act.id).padStart(4, "0")}` : "已完成");
     document.getElementById("tilePhotoCount").textContent = `${photos} 張照片`;
     document.getElementById("tileMonthSpent").textContent = `$${mSpent.toLocaleString()}`;
     document.getElementById("tileCustomCount").textContent = customTasks.length ? `已加 ${customTasks.length} 件` : "1001+";
@@ -829,7 +884,7 @@
     document.getElementById("tileTotalDone").textContent = `${done} 件`;
     document.getElementById("homeFooterNote").textContent = td >= DAILY_LIMIT
       ? "🌙 今天 15 件任務已全部完成！記得點「🎁 今日小獎勵」領取鼓勵～"
-      : (act ? `💡 目前進行中：#${String(act.id).padStart(4, "0")}，點「今日刮刮樂」開始吧！` : "👑 所有清單已完成！快去「➕ 新增心願單」吧！");
+      : "💡 點「🪙 今日刮刮樂」可自由選擇想吃東西、手作還是拍日常喔！";
   }
 
   function setupScratch(canvas, onDone) {
@@ -880,8 +935,8 @@
 
     if (!act) {
       status.className = "status-pill";
-      status.textContent = "👑 全部清單已完成！";
-      box.innerHTML = `<div class="washi-tape"></div><div class="rest-card"><div style="font-size:48px;">🎉</div><h3>1000 件制霸！</h3><p style="font-size:13px; color:var(--ink-soft);">快回九宮格點「➕ 新增心願單」吧！</p></div>`;
+      status.textContent = selectedTheme === "all" ? "👑 全部清單已完成！" : `🎉「${selectedTheme}」主題已全部完成！`;
+      box.innerHTML = `<div class="washi-tape"></div><div class="rest-card"><div style="font-size:48px;">🎉</div><h3>這個主題制霸啦！</h3><p style="font-size:13px; color:var(--ink-soft);">可以切換上面其他主題，或去新增心願單喔！</p></div>`;
       return;
     }
 
