@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>戀愛小手札 · 情侶 1000+ 件必做清單刮刮樂＆每月約會記帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-paper: #fbf5eb;
+    --bg-grid: rgba(186, 156, 126, 0.15);
+    --card-white: #fffdf9;
+    --ink-brown: #4e3b31;
+    --ink-soft: #856d5d;
+    --retro-pink: #f4a4a4;
+    --retro-rose: #d96b6b;
+    --retro-mint: #a8d5ba;
+    --retro-butter: #f7d98c;
+    --retro-sky: #b8d8e8;
+    --retro-lavender: #d6c5e8;
+    --tape-blue: rgba(169, 206, 226, 0.78);
+    --tape-pink: rgba(244, 179, 179, 0.78);
+    --tape-yellow: rgba(247, 223, 148, 0.82);
+    --border-line: #decbb7;
+    --shadow-card: 3px 5px 0px rgba(78, 59, 49, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    background-image:
+      linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink-brown);
+    font-family: 'Zen Maru Gothic', 'LXGW WenKai TC', sans-serif;
+    padding: 22px 14px 76px;
+    min-height: 100vh;
+  }
+
+  /* 頂部復古手札標題區 */
+  .notebook-header {
+    max-width: 1040px;
+    margin: 0 auto 22px;
+    background: var(--card-white);
+    border: 2.5px solid var(--ink-brown);
+    border-radius: 18px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 5px 6px 0px var(--ink-brown);
+  }
+
+  .notebook-header::before {
+    content: "COUPLE BUCKET LIST · 1000+ DAILY 15 CHALLENGE";
+    display: inline-block;
+    background: var(--retro-butter);
+    border: 2px solid var(--ink-brown);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+    margin-bottom: 10px;
+  }
+
+  .notebook-header h1 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .notebook-header p {
+    font-family: 'LXGW WenKai TC', serif;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    margin-bottom: 16px;
+  }
+
+  /* 統計膠囊列（總進度 + 今日日限15件 + 本月花費 + 累計花費） */
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .stat-pill {
+    background: #f5ebe0;
+    border: 2px solid var(--ink-brown);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .stat-pill.daily-pill {
+    background: #e6f5ec;
+  }
+
+  .stat-pill.daily-pill.full {
+    background: #ffe0e0;
+    color: var(--retro-rose);
+  }
+
+  .stat-pill.month-pill {
+    background: #ffe9e3;
+    cursor: pointer;
+  }
+
+  .stat-pill.money-pill {
+    background: #fff4d6;
+    cursor: pointer;
+  }
+
+  .progress-bar {
+    width: 82px;
+    height: 10px;
+    background: #e6d6c5;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1.5px solid var(--ink-brown);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--retro-rose);
+    transition: width 0.35s ease;
+  }
+
+  /* 工具按鈕列 */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .btn {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--ink-brown);
+    cursor: pointer;
+    background: var(--card-white);
+    color: var(--ink-brown);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    box-shadow: 2px 3px 0px var(--ink-brown);
+  }
+
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--ink-brown);
+  }
+
+  .btn-draw { background: var(--retro-pink); }
+  .btn-add { background: var(--retro-butter); }
+  .btn-ledger { background: #ffe4b5; }
+  .btn-filter.active { background: var(--retro-mint); }
+
+  /* 月份篩選器與編號跳轉框 */
+  .pill-control {
+    display: inline-flex;
+    align-items: center;
+    background: #fbf5eb;
+    border: 2px solid var(--ink-brown);
+    border-radius: 999px;
+    padding: 3px 8px 3px 11px;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .pill-control select,
+  .pill-control input {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink-brown);
+    outline: none;
+  }
+
+  .pill-control input {
+    width: 58px;
+    text-align: center;
+  }
+
+  .pill-control button {
+    border: 1.5px solid var(--ink-brown);
+    background: var(--retro-butter);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+
+  /* 章節分類快速切換 */
+  .chapter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--border-line);
+  }
+
+  .chapter-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--ink-brown);
+    background: #fbf5eb;
+    color: var(--ink-brown);
+    cursor: pointer;
+  }
+
+  .chapter-btn.active {
+    background: var(--retro-sky);
+    box-shadow: 2px 2px 0px var(--ink-brown);
+  }
+
+  /* 今日任務提示橫幅 */
+  .daily-banner {
+    max-width: 1040px;
+    margin: 0 auto 16px;
+    background: #fff9e6;
+    border: 2px dashed var(--ink-brown);
+    border-radius: 14px;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .daily-banner.rest-mode {
+    background: #ffe9e9;
+    color: var(--retro-rose);
+  }
+
+  /* 分頁導覽 */
+  .pagination-bar {
+    max-width: 1040px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* 拍立得卡片牆 */
+  .grid-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 24px 18px;
+  }
+
+  .polaroid-card {
+    background: var(--card-white);
+    border: 2px solid var(--ink-brown);
+    border-radius: 10px;
+    padding: 12px 10px 12px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    text-align: center;
+    transition: transform 0.2s ease;
+  }
+
+  .polaroid-card:nth-child(odd) { transform: rotate(-0.8deg); }
+  .polaroid-card:nth-child(even) { transform: rotate(0.8deg); }
+
+  .polaroid-card:hover {
+    transform: rotate(0deg) translateY(-3px);
+    z-index: 2;
+  }
+
+  .polaroid-card.active-target {
+    border-color: var(--retro-rose);
+    box-shadow: 0 0 0 3px rgba(217, 107, 107, 0.28), var(--shadow-card);
+  }
+
+  .polaroid-card.highlight {
+    outline: 4px solid var(--retro-rose);
+    transform: scale(1.04) rotate(0deg);
+    z-index: 5;
+  }
+
+  /* 頂部可愛和紙膠帶 */
+  .washi-tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 64px;
+    height: 18px;
+    background: var(--tape-pink);
+    border-left: 1px dashed rgba(78, 59, 49, 0.25);
+    border-right: 1px dashed rgba(78, 59, 49, 0.25);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .polaroid-card:nth-child(3n+1) .washi-tape { background: var(--tape-blue); transform: translateX(-50%) rotate(2deg); }
+  .polaroid-card:nth-child(3n+2) .washi-tape { background: var(--tape-yellow); }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .tag-pill {
+    background: #f3e8da;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 10.5px;
+  }
+
+  .tag-pill.custom-tag {
+    background: var(--retro-lavender);
+    color: var(--ink-brown);
+  }
+
+  /* 拍立得內框 */
+  .scratch-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1.5px solid var(--ink-brown);
+    border-radius: 6px;
+    background: #fff7ec;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    user-select: none;
+  }
+
+  .task-emoji {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .task-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink-brown);
+  }
+
+  .photo-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .photo-badge {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+    background: rgba(255, 253, 249, 0.92);
+    border: 1px solid var(--ink-brown);
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 5px;
+    color: var(--ink-brown);
+    z-index: 2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 已完成小印章 */
+  .done-stamp {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(255, 253, 249, 0.92);
+    border: 1.5px solid var(--retro-rose);
+    color: var(--retro-rose);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1px 6px;
+    z-index: 3;
+    transform: rotate(6deg);
+  }
+
+  /* 尚未輪到解鎖的牛皮封條鎖定遮罩 */
+  .locked-cover {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      #e8dccb,
+      #e8dccb 10px,
+      #dfd0bc 10px,
+      #dfd0bc 20px
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    z-index: 4;
+    color: var(--ink-soft);
+    cursor: not-allowed;
+  }
+
+  .locked-cover .lock-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+
+  .locked-cover span {
+    font-size: 11.5px;
+    font-weight: 900;
+    line-height: 1.35;
+  }
+
+  /* 真實手動刮除 Canvas 銀漆層 */
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    cursor: crosshair;
+    touch-action: none;
+    transition: opacity 0.45s ease;
+  }
+
+  .scratch-canvas.faded {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 底部手寫回憶、花費標籤與按鈕區 */
+  .memory-footer {
+    margin-top: 9px;
+    border-top: 1px dashed var(--border-line);
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .memory-caption {
+    font-family: 'LXGW WenKai TC', serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.35;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    word-break: break-word;
+  }
+
+  .memory-caption.has-note {
+    color: var(--retro-rose);
+    font-weight: 700;
+  }
+
+  .expense-chip {
+    display: inline-block;
+    margin: 0 auto;
+    background: #fff3cd;
+    border: 1px dashed var(--ink-brown);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-brown);
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .mini-btn {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink-brown);
+    background: #fbf5eb;
+    color: var(--ink-brown);
+    cursor: pointer;
+  }
+
+  .mini-btn.photo-btn {
+    background: var(--retro-butter);
+  }
+
+  .mini-btn.complete-now-btn {
+    background: var(--retro-pink);
+  }
+
+  /* 通用復古彈窗 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(78, 59, 49, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .diary-modal {
+    background: var(--card-white);
+    border: 2.5px solid var(--ink-brown);
+    border-radius: 16px;
+    box-shadow: 6px 8px 0px var(--ink-brown);
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .diary-modal h3 {
+    font-size: 17.5px;
+    margin-bottom: 4px;
+  }
+
+  .diary-modal .sub {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+
+  .photo-upload-box {
+    border: 2px dashed var(--ink-brown);
+    border-radius: 12px;
+    background: #fbf5eb;
+    padding: 11px;
+    text-align: center;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .photo-preview {
+    width: 100%;
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1.5px solid var(--ink-brown);
+    margin-top: 8px;
+    display: none;
+  }
+
+  .diary-modal label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 9px 0 4px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .diary-modal input[type="date"],
+  .diary-modal input[type="month"],
+  .diary-modal input[type="text"],
+  .diary-modal input[type="number"],
+  .diary-modal select,
+  .diary-modal textarea {
+    width: 100%;
+    font-family: 'LXGW WenKai TC', serif;
+    font-size: 14px;
+    padding: 8px 10px;
+    border: 2px solid var(--ink-brown);
+    border-radius: 10px;
+    background: #fbf5eb;
+    color: var(--ink-brown);
+    outline: none;
+  }
+
+  .diary-modal textarea {
+    height: 72px;
+    resize: none;
+  }
+
+  .emoji-picker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .emoji-chip {
+    font-size: 18px;
+    padding: 4px 8px;
+    border: 1.5px solid var(--ink-brown);
+    border-radius: 8px;
+    background: #fbf5eb;
+    cursor: pointer;
+  }
+
+  .emoji-chip.selected {
+    background: var(--retro-pink);
+    box-shadow: 2px 2px 0px var(--ink-brown);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  /* 每月記帳本總覽視窗專屬樣式 */
+  .month-switcher-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fbf5eb;
+    border: 2px solid var(--ink-brown);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+  }
+
+  .month-nav-btn {
+    border: 1.5px solid var(--ink-brown);
+    background: var(--card-white);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .ledger-summary-box {
+    background: #fff4d6;
+    border: 2px solid var(--ink-brown);
+    border-radius: 12px;
+    padding: 12px 8px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .ledger-summary-box strong {
+    display: block;
+    font-size: 16.5px;
+    color: var(--retro-rose);
+    margin-top: 2px;
+  }
+
+  .payer-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+  }
+
+  .payer-tag {
+    background: #f3e8da;
+    border: 1px solid var(--ink-brown);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-weight: 700;
+  }
+
+  .ledger-list {
+    max-height: 240px;
+    overflow-y: auto;
+    border-top: 1.5px dashed var(--border-line);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ledger-item {
+    background: #fbf5eb;
+    border: 1.5px solid var(--ink-brown);
+    border-radius: 10px;
+    padding: 8px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  .ledger-item .amount {
+    font-weight: 900;
+    color: var(--retro-rose);
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  /* 完成任務暖心鼓勵彈跳小卡 */
+  .cheer-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, 150%);
+    background: var(--card-white);
+    border: 2.5px solid var(--ink-brown);
+    border-radius: 16px;
+    box-shadow: 5px 6px 0px var(--ink-brown);
+    padding: 14px 18px;
+    max-width: 92vw;
+    width: 410px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cheer-toast.show {
+    transform: translate(-50%, 0);
+  }
+
+  .cheer-toast.daily-grand {
+    background: #fff6dc;
+    border-color: var(--retro-rose);
+  }
+
+  .cheer-stamp {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--retro-butter);
+    border: 2px dashed var(--ink-brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    flex-shrink: 0;
+  }
+
+  .cheer-content strong {
+    display: block;
+    font-size: 14px;
+    color: var(--retro-rose);
+    margin-bottom: 2px;
+  }
+
+  .cheer-content span {
+    font-family: 'LXGW WenKai TC', serif;
+    font-size: 13px;
+    color: var(--ink-brown);
+    line-height: 1.4;
+    display: block;
+  }
+
+  /* 愛心飄落小粒子 */
+  .heart-particle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    z-index: 250;
+    animation: floatUp 1.5s ease-out forwards;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    100% { opacity: 0; transform: translateY(-130px) scale(1.35) rotate(18deg); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 頂部手札封面標題 -->
+  <header class="notebook-header">
+    <h1>🧸 我們的 1000+ 件戀愛必做清單</h1>
+    <p>腳踏實地一起完成一件事再解鎖下一張！每日上限 15 件甜蜜任務，達標還能領取今日專屬小獎勵 💌</p>
+
+    <!-- 進度與今日額度／本月花費／累計花費統計 -->
+    <div class="stats-row">
+      <div class="stat-pill">
+        <span>已完成：<strong id="countText">0</strong> / <span id="totalTargetText">1000</span></span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="stat-pill daily-pill" id="dailyQuotaPill">
+        <span>🌟 今日任務：<strong id="dailyCountText">0</strong> / 15 件</span>
+      </div>
+      <div class="stat-pill month-pill" id="openThisMonthPill" title="點擊查看本月約會記帳報表">
+        <span>📅 本月 (<span id="currentMonthLabel">2026-12</span>) 花費：<strong id="thisMonthSpentText">NT$ 0</strong></span>
+      </div>
+      <div class="stat-pill money-pill" id="openLedgerPill" title="點擊查看所有月份約會記帳報表">
+        <span>💰 累計總花費：<strong id="totalSpentText">NT$ 0</strong></span>
+      </div>
+    </div>
+
+    <!-- 操作工具列 -->
+    <div class="toolbar">
+      <button class="btn btn-draw" id="gotoActiveBtn">🎯 前往目前待完成卡片</button>
+      <button class="btn btn-add" id="openAddBtn">➕ 新增專屬清單</button>
+      <button class="btn btn-ledger" id="openLedgerBtn">🧾 每月記帳報表</button>
+      <button class="btn btn-filter active" data-filter="all">全部</button>
+      <button class="btn btn-filter" data-filter="done">已完成</button>
+      <button class="btn btn-filter" data-filter="photo">有照片📷</button>
+      <button class="btn btn-filter" data-filter="spent">有記帳💰</button>
+      <button class="btn btn-filter" data-filter="custom">自訂心願✨</button>
+      <button class="btn btn-filter" data-filter="todo">未完成</button>
+
+      <!-- 依月份篩選卡片 -->
+      <div class="pill-control" title="篩選特定月份完成的回憶">
+        <span>🗓️ 月份：</span>
+        <select id="monthFilterSelect">
+          <option value="all">全部月份</option>
+        </select>
+      </div>
+
+      <!-- 編號跳轉框 -->
+      <div class="pill-control">
+        <span>#</span>
+        <input type="number" id="jumpInput" min="1" placeholder="編號" />
+        <button id="jumpBtn">前往</button>
+      </div>
+    </div>
+
+    <!-- 章節分類快速切換 -->
+    <div class="chapter-tabs" id="chapterTabs">
+      <button class="chapter-btn active" data-page="1">🍰 甜蜜日常 (001-200)</button>
+      <button class="chapter-btn" data-page="6">💌 浪漫儀式 (201-400)</button>
+      <button class="chapter-btn" data-page="11">🛋️ 居家時光 (401-600)</button>
+      <button class="chapter-btn" data-page="16">🚲 戶外冒險 (601-800)</button>
+      <button class="chapter-btn" data-page="21">✈️ 旅行探索 (801-1000)</button>
+      <button class="chapter-btn" id="customChapterBtn" data-page="26" style="display:none;">🌟 我們的加碼清單 (1001+)</button>
+    </div>
+  </header>
+
+  <!-- 今日任務狀態提示橫幅 -->
+  <div class="daily-banner" id="dailyBanner">
+    <span id="dailyBannerText">🎯 目前解鎖進度：請先刮開並完成第 #0001 張卡片，完成後才會解鎖下一張喔！</span>
+    <span id="dailyBannerSub" style="color:var(--ink-soft);">今日還可完成 15 件任務</span>
+  </div>
+
+  <!-- 分頁切換列 -->
+  <div class="pagination-bar">
+    <span id="pageInfo">第 1 / 25 頁（顯示 #0001 ~ #0040）</span>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="prevPageBtn">◀ 上一頁</button>
+      <button class="btn" id="nextPageBtn">下一頁 ▶</button>
+    </div>
+  </div>
+
+  <!-- 拍立得手札卡片牆 -->
+  <main class="grid-container" id="cardGrid"></main>
+
+  <!-- 回憶手札＋拍照＋記帳打卡彈窗 -->
+  <div class="modal-backdrop" id="diaryModal">
+    <div class="diary-modal">
+      <h3 id="modalTitle">#0001 一起吃草莓鬆餅</h3>
+      <p class="sub">寫下今天的互動心得、拍張合照或記下約會花費，按下完成即可蓋章並解鎖下一張！</p>
+
+      <div class="photo-upload-box" id="photoDropBox">
+        <div style="font-weight:700; font-size:13.5px;">📷 點擊拍照 / 上傳紀念照片</div>
+        <div style="font-size:11.5px; color:var(--ink-soft); margin-top:2px;">支援手機直接開啟相機或挑選相簿照片</div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+        <img id="photoPreview" class="photo-preview" alt="紀念合照預覽" />
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label for="diaryDate">📅 約會日期（自動歸月）</label>
+          <input type="date" id="diaryDate" />
+        </div>
+        <div>
+          <label for="diaryCost">💰 今天花了多少 (NT$)</label>
+          <input type="number" id="diaryCost" min="0" step="1" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label for="diaryPayer">👛 誰請客 / 付款方式</label>
+          <select id="diaryPayer">
+            <option value="共同基金">💑 共同基金 / 一起</option>
+            <option value="我請客">🙋‍♂️ 我請客</option>
+            <option value="寶貝請客">🙋‍♀️ 寶貝請客</option>
+            <option value="AA分攤">🤝 AA 分攤</option>
+            <option value="免費幸福">🌸 0元免費幸福</option>
+          </select>
+        </div>
+        <div>
+          <label for="diaryCostNote">🧾 花費小備註</label>
+          <input type="text" id="diaryCostNote" maxlength="16" placeholder="例如：鬆餅＋兩杯拿鐵" />
+        </div>
+      </div>
+
+      <label for="diaryNote">💌 手札短句 / 完成心得（必填或上傳照片即可完成打卡）</label>
+      <textarea id="diaryNote" placeholder="例如：今天一起散步吹風，順便買了街角的紅豆餅，超幸福～"></textarea>
+
+      <div class="modal-actions">
+        <button class="btn" id="removePhotoBtn" style="font-size:11.5px; padding:6px 10px;">移除照片</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="closeModalBtn">先存草稿</button>
+          <button class="btn btn-draw" id="saveDiaryBtn">完成打卡＆解鎖下一張 ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增第 1001+ 件專屬清單彈窗 -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="diary-modal">
+      <h3 id="addModalTitle">➕ 新增第 #1001 件戀愛必做清單</h3>
+      <p class="sub">寫下只屬於你們的特別心願，會排進清單裡等待你們逐一解鎖喔！</p>
+
+      <label>🎀 挑選可愛小圖示</label>
+      <div class="emoji-picker-row" id="emojiPicker">
+        <span class="emoji-chip selected">💖</span>
+        <span class="emoji-chip">🍰</span>
+        <span class="emoji-chip">✈️</span>
+        <span class="emoji-chip">📸</span>
+        <span class="emoji-chip">🎡</span>
+        <span class="emoji-chip">🐶</span>
+        <span class="emoji-chip">🏡</span>
+        <span class="emoji-chip">💍</span>
+        <span class="emoji-chip">🍿</span>
+        <span class="emoji-chip">🌅</span>
+      </div>
+
+      <label for="newTaskTitle">✍️ 必做清單內容</label>
+      <input type="text" id="newTaskTitle" maxlength="32" placeholder="例如：一起養一隻橘貓、去冰島看極光..." />
+
+      <label for="newTaskCat">🏷️ 主題標籤</label>
+      <select id="newTaskCat">
+        <option value="專屬心願">🌟 專屬心願</option>
+        <option value="甜蜜日常">🍰 甜蜜日常</option>
+        <option value="浪漫儀式">💌 浪漫儀式</option>
+        <option value="居家時光">🛋️ 居家時光</option>
+        <option value="戶外冒險">🚲 戶外冒險</option>
+        <option value="旅行探索">✈️ 旅行探索</option>
+      </select>
+
+      <div class="modal-actions" style="justify-content: flex-end;">
+        <button class="btn" id="closeAddBtn">取消</button>
+        <button class="btn btn-add" id="confirmAddBtn">加入戀愛清單 ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 每月約會記帳總覽彈窗 -->
+  <div class="modal-backdrop" id="ledgerModal">
+    <div class="diary-modal">
+      <h3>🧾 每月約會記帳＆回憶統計本</h3>
+      <p class="sub">切換月份檢視當月總花費、付款比例與每一筆甜蜜足跡！</p>
+
+      <div class="month-switcher-bar">
+        <button class="month-nav-btn" id="prevMonthBtn" title="上一個月">◀</button>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="month" id="ledgerMonthInput" style="padding:4px 8px; font-size:13px;" />
+          <button class="mini-btn" id="showAllMonthsBtn" style="white-space:nowrap;">全部月份</button>
+        </div>
+        <button class="month-nav-btn" id="nextMonthBtn" title="下一個月">▶</button>
+      </div>
+
+      <div class="ledger-summary-box">
+        <div>
+          <span id="ledgerSumLabel">本月花費總計</span>
+          <strong id="ledgerTotalAmount">NT$ 0</strong>
+        </div>
+        <div>
+          <span id="ledgerTaskLabel">本月完成件數</span>
+          <strong id="ledgerDoneCount">0 件</strong>
+        </div>
+        <div>
+          <span>平均單次花費</span>
+          <strong id="ledgerAvgAmount">NT$ 0</strong>
+        </div>
+      </div>
+
+      <div class="payer-breakdown" id="payerBreakdown"></div>
+
+      <div class="ledger-list" id="ledgerList"></div>
+
+      <div class="modal-actions" style="justify-content: flex-end;">
+        <button class="btn btn-draw" id="closeLedgerBtn">關閉收據本</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完成任務暖心鼓勵彈跳小卡 -->
+  <div class="cheer-toast" id="cheerToast">
+    <div class="cheer-stamp" id="cheerIcon">💌</div>
+    <div class="cheer-content">
+      <strong id="cheerHeading">太棒了！又完成一件幸福小事！</strong>
+      <span id="cheerMessage">每一次一起完成的清單，都是以後老了最甜的回憶～</span>
+    </div>
+  </div>
+
+<script>
+  // 1. 內建 1000 件五大主題情侶必做清單資料庫
+  const CATEGORIES = [
+    {
+      name: "甜蜜日常", emoji: "🍰",
+      actions: ["一起吃", "去巷口尋找", "親手為對方準備", "週末早起去買", "深夜散步去吃", "互相餵食", "在公園長椅分享", "下雨天一起去吃", "打卡隱藏版", "挑戰大份量"],
+      targets: ["草莓鬆餅", "熱騰騰拉麵", "古早味紅豆餅", "手工布丁", "雙人早午餐", "香濃熱可可", "剛出爐可頌", "夜市鹽酥雞", "抹茶冰淇淋", "暖胃小火鍋", "手作飯糰", "現烤雞蛋糕", "水果千層蛋糕", "冰涼西瓜汁", "台式鐵板燒", "濃郁起司塔", "手工水餃", "珍珠鮮奶茶", "韓式炸雞", "甜蜜糖葫蘆"]
+    },
+    {
+      name: "浪漫儀式", emoji: "💌",
+      actions: ["為彼此寫下", "在紀念日準備", "互送對方一份", "一起拍一組", "在夕陽下完成", "睡前一起交換", "把對方畫進", "為對方錄製", "一起收藏", "在星空下許下"],
+      targets: ["手寫小情書", "復古人生四格", "專屬愛情歌單", "底片相機合照", "一束無名花束", "十個優點清單", "未來時空膠囊", "可愛情侶對戒", "手繪Q版頭像", "早安晚安語音", "雙人拍立得牆", "專屬暗號與暱稱", "燭光微醺晚餐", "第一印象回憶錄", "年度幸福總結", "手寫明信片", "手作香氛蠟燭", "情侶款小吊飾", "共同願望清單", "百年好合誓言"]
+    },
+    {
+      name: "居家時光", emoji: "🛋️",
+      actions: ["窩在沙發一起", "週末賴床整天", "關掉手機一起", "播放輕音樂", "點上香氛蠟燭", "穿著居家服", "在客廳地毯上", "下雨天待在家", "合力在廚房", "睡前花十分鐘"],
+      targets: ["重溫經典電影", "拼完千片拼圖", "雙人合作電玩", "揉麵團做披薩", "互相敷臉保養", "互幫對方按摩", "念一本故事書", "組裝迷你積木", "學跳雙人舞步", "調兩杯特調飲", "烘焙餅乾甜點", "整理舊照片集", "種一盆小多肉", "畫出夢想小家", "煮一鍋關東煮", "玩桌遊大對決", "唱雙人KTV", "曬被子聞陽光", "做雙人伸展操", "聊到自然睡著"]
+    },
+    {
+      name: "戶外冒險", emoji: "🚲",
+      actions: ["挑個好天氣去", "牽著手一起去", "騎著單車前往", "趁著微風去", "相約清晨出發", "帶上相機去", "不看導航隨意", "在假日午後去", "穿著情侶裝去", "鼓起勇氣體驗"],
+      targets: ["河濱公園吹風", "草原鋪墊野餐", "山頂看城市夜景", "海邊踏浪撿貝殼", "植物園溫室漫步", "水族館看水母", "遊樂園坐摩天輪", "美術館看展覽", "文創市集尋寶", "果園體驗採草莓", "山林露營看星星", "老街放天燈許願", "保齡球友誼賽", "動物園看企鵝", "花海季拍美照", "夜市套圈圈挑戰", "滑冰場手牽手", "森林步道健行", "湖畔踩天鵝船", "追一場流星雨"]
+    },
+    {
+      name: "旅行探索", emoji: "✈️",
+      actions: ["安排兩天一夜", "搭火車出發去", "來場說走就走", "一起存錢規劃", "在陌生小鎮", "帶著行李箱去", "在異地街頭", "早起去當地", "在旅途最後一天", "把足跡留在"],
+      targets: ["海景民宿發呆", "溫泉鄉泡湯放鬆", "古色古香老茶館", "離島看湛藍大海", "跨年倒數煙火秀", "清晨傳統早市", "寄一張明信片", "海岸線公路旅行", "異國美食巡禮", "高山雲海看日出", "特色獨立書店", "復古懷舊車站", "港口邊吃海鮮", "季節限定賞楓", "春天櫻花大道", "當地人氣咖啡館", "歷史古蹟散步", "夜晚露天電影", "收集旅遊紀念章", "環島夢想地圖"]
+    }
+  ];
+
+  // 單件任務暖心鼓勵語錄庫
+  const CHEER_MESSAGES = [
+    ["💖 任務完成蓋章！下一張已解鎖！", "又腳踏實地完成一件甜蜜小事啦，繼續往前進吧！"],
+    ["🎉 戀愛進度 +1！", "跟喜歡的人一起認真完成每件事，都會變成最閃亮的回憶～"],
+    ["🧸 好棒的約會打卡！", "這一刻已經好好貼進復古手札裡了，下一張盲盒等著你們！"],
+    ["✨ 幸福能量滿格！", "兩個人一步一步慢慢收集這些小目標，就是最浪漫的事！"],
+    ["💌 甜蜜存摺入帳！", "今天的你們也很棒，快去刮開下一張看看要做什麼吧！"],
+    ["🌈 專屬回憶 get！", "有彼此在身邊，每完成一件事都像在寫屬於你們的童話！"]
+  ];
+
+  // 每日完成 15 件任務的專屬獎勵點子庫
+  const DAILY_REWARDS = [
+    "🎁 今日任務獎勵：今晚一起窩在被窩裡看一部最喜歡的電影，誰都不准滑手機！",
+    "🎁 今日任務獎勵：互相幫對方認真按摩肩頸 10 分鐘，犒賞今天超棒的彼此！",
+    "🎁 今日任務獎勵：去買兩杯最愛的飲料或小點心，乾杯慶祝今天達成 15 件大滿貫！",
+    "🎁 今日任務獎勵：睡前給彼此一個長達 1 分鐘的超級大擁抱，並說一句今天最喜歡對方的瞬間！",
+    "🎁 今日任務獎勵：今晚由兩個人猜拳決定誰選睡前音樂，一起聽著歌放鬆入睡吧！"
+  ];
+
+  const DAILY_LIMIT = 15;
+
+  const BASE_TASKS = [];
+  CATEGORIES.forEach(cat => {
+    cat.actions.forEach(act => {
+      cat.targets.forEach(tgt => {
+        BASE_TASKS.push({
+          id: BASE_TASKS.length + 1,
+          category: cat.name,
+          emoji: cat.emoji,
+          title: `${act}${tgt}`,
+          isCustom: false
+        });
+      });
+    });
+  });
+
+  // 2. 取得今天與本月字串工具（本地時區 YYYY-MM-DD / YYYY-MM）
+  function getTodayStr() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function getCurrentMonthStr() {
+    return getTodayStr().slice(0, 7);
+  }
+
+  // 3. 讀取本機狀態與自訂清單
+  const PAGE_SIZE = 40;
+  let currentPage = 1;
+  let currentFilter = "all";
+  let currentMonthFilter = "all";
+  let editingId = null;
+  let pendingPhotoData = "";
+  let selectedNewEmoji = "💖";
+  let cheerTimer = null;
+  let activeLedgerMonth = getCurrentMonthStr();
+
+  // 資料結構：savedState[id] = { scratched: bool, completed: bool, completedDay: 'YYYY-MM-DD', date: 'YYYY-MM-DD', note: '', photo: '', cost: 0, payer: '', costNote: '' }
+  let savedState = JSON.parse(localStorage.getItem("retro_couple_1000_daily15_state_v1") || "{}");
+  let customTasks = JSON.parse(localStorage.getItem("retro_couple_1000_daily15_custom_v1") || "[]");
+
+  function getAllTasks() {
+    return [...BASE_TASKS, ...customTasks];
+  }
+
+  // 計算今天已完成幾件任務
+  function getTodayCompletedCount() {
+    const today = getTodayStr();
+    return Object.values(savedState).filter(rec => rec && rec.completed && rec.completedDay === today).length;
+  }
+
+  // 找出目前唯一開放進行中的任務 ID（前面都已完成、且今日未滿 15 件時才開放下一張）
+  function getCurrentUnlockedTaskId() {
+    const all = getAllTasks();
+    const todayDone = getTodayCompletedCount();
+    const firstUnfinished = all.find(t => !(savedState[t.id] && savedState[t.id].completed));
+    if (!firstUnfinished) return null;
+    if (todayDone >= DAILY_LIMIT) return null; // 今日已滿 15 件，鎖定等待明天
+    return firstUnfinished.id;
+  }
+
+  const cardGrid = document.getElementById("cardGrid");
+  const countText = document.getElementById("countText");
+  const totalTargetText = document.getElementById("totalTargetText");
+  const dailyCountText = document.getElementById("dailyCountText");
+  const dailyQuotaPill = document.getElementById("dailyQuotaPill");
+  const thisMonthSpentText = document.getElementById("thisMonthSpentText");
+  const totalSpentText = document.getElementById("totalSpentText");
+  const progressFill = document.getElementById("progressFill");
+  const pageInfo = document.getElementById("pageInfo");
+  const diaryModal = document.getElementById("diaryModal");
+  const addModal = document.getElementById("addModal");
+  const ledgerModal = document.getElementById("ledgerModal");
+  const photoInput = document.getElementById("photoInput");
+  const photoPreview = document.getElementById("photoPreview");
+  const monthFilterSelect = document.getElementById("monthFilterSelect");
+
+  function saveAll() {
+    try {
+      localStorage.setItem("retro_couple_1000_daily15_state_v1", JSON.stringify(savedState));
+      localStorage.setItem("retro_couple_1000_daily15_custom_v1", JSON.stringify(customTasks));
+    } catch (err) {
+      alert("瀏覽器儲存空間已滿，建議移除部分舊照片後再試！");
+    }
+    updateStats();
+  }
+
+  function updateStats() {
+    const all = getAllTasks();
+    const thisMonth = getCurrentMonthStr();
+    document.getElementById("currentMonthLabel").textContent = thisMonth;
+
+    const completedCount = all.filter(t => savedState[t.id] && savedState[t.id].completed).length;
+    countText.textContent = completedCount;
+    totalTargetText.textContent = all.length;
+    progressFill.style.width = `${Math.min(100, (completedCount / all.length) * 100)}%`;
+
+    // 更新今日日限 15 件進度與橫幅提示
+    const todayDone = getTodayCompletedCount();
+    dailyCountText.textContent = todayDone;
+    dailyQuotaPill.classList.toggle("full", todayDone >= DAILY_LIMIT);
+
+    const activeId = getCurrentUnlockedTaskId();
+    const banner = document.getElementById("dailyBanner");
+    const bannerText = document.getElementById("dailyBannerText");
+    const bannerSub = document.getElementById("dailyBannerSub");
+
+    if (todayDone >= DAILY_LIMIT) {
+      banner.classList.add("rest-mode");
+      bannerText.textContent = "🌙 今日 15 件甜蜜任務已全部完成！做完就要等明天再解鎖新卡片囉～";
+      bannerSub.textContent = "好好享受屬於兩人的休息時光吧 💖";
+    } else if (activeId) {
+      banner.classList.remove("rest-mode");
+      bannerText.textContent = `🎯 目前進行中：第 #${String(activeId).padStart(4, "0")} 張（刮開並完成打卡後，才會解鎖下一張！）`;
+      bannerSub.textContent = `今日還可完成 ${DAILY_LIMIT - todayDone} 件任務`;
+    } else {
+      banner.classList.remove("rest-mode");
+      bannerText.textContent = "👑 太厲害啦！目前所有清單都已完成！快按「➕ 新增專屬清單」繼續新增吧！";
+      bannerSub.textContent = "已全數制霸";
+    }
+
+    // 計算本月與累計花費
+    let totalSpent = 0;
+    let thisMonthSpent = 0;
+    const monthsSet = new Set([thisMonth]);
+
+    Object.values(savedState).forEach(rec => {
+      if (!rec) return;
+      const ym = rec.date ? rec.date.slice(0, 7) : "";
+      if (ym) monthsSet.add(ym);
+      const amt = Number(rec.cost) || 0;
+      if (amt > 0) {
+        totalSpent += amt;
+        if (ym === thisMonth) {
+          thisMonthSpent += amt;
+        }
+      }
+    });
+
+    thisMonthSpentText.textContent = `NT$ ${thisMonthSpent.toLocaleString()}`;
+    totalSpentText.textContent = `NT$ ${totalSpent.toLocaleString()}`;
+
+    // 同步更新月份篩選選單
+    const sortedMonths = Array.from(monthsSet).sort().reverse();
+    const prevVal = monthFilterSelect.value;
+    monthFilterSelect.innerHTML = `<option value="all">全部月份</option>` +
+      sortedMonths.map(m => `<option value="${m}">${m}${m === thisMonth ? " (本月)" : ""}</option>`).join("");
+    if (sortedMonths.includes(prevVal) || prevVal === "all") {
+      monthFilterSelect.value = prevVal;
+    } else {
+      monthFilterSelect.value = "all";
+      currentMonthFilter = "all";
+    }
+
+    const customBtn = document.getElementById("customChapterBtn");
+    if (customTasks.length > 0) {
+      customBtn.style.display = "inline-block";
+      customBtn.textContent = `🌟 我們的加碼清單 (1001-${all.length})`;
+    }
+  }
+
+  // 4. 完成任務暖心鼓勵特效（含每日 15 件達標大獎勵！）
+  function triggerEncouragement(customHeading = null, customText = null, isDailyGrand = false) {
+    const all = getAllTasks();
+    const completedCount = all.filter(t => savedState[t.id] && savedState[t.id].completed).length;
+
+    let [head, msg] = CHEER_MESSAGES[Math.floor(Math.random() * CHEER_MESSAGES.length)];
+    if (customHeading) head = customHeading;
+    if (customText) msg = customText;
+
+    const toast = document.getElementById("cheerToast");
+    toast.classList.toggle("daily-grand", isDailyGrand);
+
+    if (isDailyGrand) {
+      const rewardText = DAILY_REWARDS[Math.floor(Math.random() * DAILY_REWARDS.length)];
+      head = "🏆 今日 15 件任務大滿貫！明天再繼續吧！";
+      msg = `今天的額度已圓滿達成！${rewardText}`;
+    } else if (completedCount === 1 && !customHeading) {
+      head = "🎊 恭喜完成第 1 件必做清單！第 #0002 張已解鎖！";
+      msg = "這趟 1000 件戀愛冒險正式啟程啦，快去刮開下一張吧！";
+    } else if (completedCount === 100 && !customHeading) {
+      head = "🏆 達成 100 件里程碑！";
+      msg = "你們已經腳踏實地完成 100 件浪漫小事了，默契滿分！";
+    } else if (completedCount === 520 && !customHeading) {
+      head = "💘 完成第 520 件「我愛你」里程碑！";
+      msg = "520 個心動瞬間達成！願你們的每一天都像今天一樣甜！";
+    } else if (completedCount === 1000 && !customHeading) {
+      head = "👑 傳奇達成！1000 件全部制霸！";
+      msg = "太不可思議啦！你們可以點擊「➕ 新增專屬清單」繼續寫下第 1001 件心願囉！";
+    }
+
+    document.getElementById("cheerIcon").textContent = isDailyGrand ? "🏆" : ["💖", "🧸", "🎉", "💌", "✨"][Math.floor(Math.random() * 5)];
+    document.getElementById("cheerHeading").textContent = isDailyGrand ? head : `${head}（累計 ${completedCount} 件）`;
+    document.getElementById("cheerMessage").textContent = msg;
+
+    toast.classList.add("show");
+    clearTimeout(cheerTimer);
+    cheerTimer = setTimeout(() => toast.classList.remove("show"), isDailyGrand ? 6800 : 4500);
+
+    const symbols = isDailyGrand ? ["🏆", "💖", "🎉", "✨", "🎁"] : ["💖", "✨", "🧸", "💌", "🌸"];
+    const burstCount = isDailyGrand ? 18 : 10;
+    for (let i = 0; i < burstCount; i++) {
+      const p = document.createElement("div");
+      p.className = "heart-particle";
+      p.textContent = symbols[i % symbols.length];
+      p.style.left = `${12 + Math.random() * 76}vw`;
+      p.style.top = `${42 + Math.random() * 38}vh`;
+      p.style.animationDelay = `${Math.random() * 0.3}s`;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1800);
+    }
+  }
+
+  function getFilteredTasks() {
+    let list = getAllTasks();
+    if (currentFilter === "done") list = list.filter(t => savedState[t.id] && savedState[t.id].completed);
+    else if (currentFilter === "todo") list = list.filter(t => !(savedState[t.id] && savedState[t.id].completed));
+    else if (currentFilter === "photo") list = list.filter(t => savedState[t.id] && savedState[t.id].photo);
+    else if (currentFilter === "spent") list = list.filter(t => savedState[t.id] && Number(savedState[t.id].cost) > 0);
+    else if (currentFilter === "custom") list = list.filter(t => t.isCustom);
+
+    if (currentMonthFilter !== "all") {
+      list = list.filter(t => savedState[t.id] && savedState[t.id].date && savedState[t.id].date.startsWith(currentMonthFilter));
+    }
+    return list;
+  }
+
+  // 5. 初始化單張卡片的真實手動刮刮樂 Canvas
+  function setupScratchCanvas(canvas, taskId, onScratched) {
+    const size = 200;
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    ctx.fillStyle = "#cfc8bf";
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.strokeStyle = "#ded8d0";
+    ctx.lineWidth = 8;
+    for (let i = -size; i < size * 2; i += 20) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + size, size);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#5c5047";
+    ctx.font = "bold 26px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("🪙", size / 2, size / 2 - 6);
+    ctx.font = "bold 15px 'Zen Maru Gothic', sans-serif";
+    ctx.fillText("用手刮開銀漆", size / 2, size / 2 + 22);
+
+    let isDrawing = false;
+    let strokeCount = 0;
+    let clearedDone = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * size,
+        y: ((clientY - rect.top) / rect.height) * size
+      };
+    }
+
+    function scratchAt(x, y) {
+      if (clearedDone) return;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      strokeCount++;
+      if (strokeCount % 10 === 0) {
+        const pixels = ctx.getImageData(0, 0, size, size).data;
+        let cleared = 0;
+        const total = pixels.length / 4;
+        for (let i = 3; i < pixels.length; i += 16) {
+          if (pixels[i] === 0) cleared++;
+        }
+        if (cleared / (total / 4) > 0.48) {
+          clearedDone = true;
+          canvas.classList.add("faded");
+          setTimeout(() => canvas.remove(), 450);
+          onScratched();
+        }
+      }
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      isDrawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const { x, y } = getPos(e);
+      scratchAt(x, y);
+    });
+
+    canvas.addEventListener("pointermove", e => {
+      if (!isDrawing) return;
+      const { x, y } = getPos(e);
+      scratchAt(x, y);
+    });
+
+    canvas.addEventListener("pointerup", () => { isDrawing = false; });
+    canvas.addEventListener("pointercancel", () => { isDrawing = false; });
+  }
+
+  // 6. 渲染拍立得卡片牆
+  function renderCards(highlightId = null) {
+    const list = getFilteredTasks();
+    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const startIdx = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
+    const activeTaskId = getCurrentUnlockedTaskId();
+    const todayFull = getTodayCompletedCount() >= DAILY_LIMIT;
+
+    cardGrid.innerHTML = "";
+    if (pageItems.length === 0) {
+      cardGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px 16px; background:var(--card-white); border:2px dashed var(--ink-brown); border-radius:16px; color:var(--ink-soft);">
+        這個篩選條件下目前還沒有拍立得紀錄喔～快去完成進行中的任務或切換「全部」吧 🧸
+      </div>`;
+    }
+
+    pageItems.forEach(task => {
+      const numStr = String(task.id).padStart(4, "0");
+      const record = savedState[task.id] || { scratched: false, completed: false, date: "", note: "", photo: "", cost: 0, payer: "", costNote: "" };
+      const isCompleted = Boolean(record.completed);
+      const isActiveTarget = !isCompleted && task.id === activeTaskId;
+      const isLocked = !isCompleted && !isActiveTarget;
+
+      const card = document.createElement("article");
+      card.className = `polaroid-card ${isActiveTarget ? "active-target" : ""} ${highlightId === task.id ? "highlight" : ""}`;
+      card.dataset.id = task.id;
+
+      let captionText = "";
+      if (isCompleted) {
+        captionText = record.note
+          ? `${record.date ? record.date + " · " : ""}${record.note}`
+          : `📅 ${record.date || "已完成"}（點擊補充心得/照片）`;
+      } else if (isActiveTarget) {
+        captionText = record.scratched
+          ? "🔥 已刮開！做完後點下方打卡解鎖下一張"
+          : "🪙 本張已解鎖！請先用手刮開銀漆";
+      } else {
+        captionText = todayFull
+          ? "🌙 今日已滿 15 件，明天再來解鎖"
+          : "🔒 完成前一張任務後自動解鎖";
+      }
+
+      const hasCost = Number(record.cost) > 0;
+      const expenseHtml = hasCost
+        ? `<div class="expense-chip">💰 NT$${Number(record.cost).toLocaleString()} · ${record.payer || "共同"}${record.costNote ? " (" + record.costNote + ")" : ""}</div>`
+        : "";
+
+      // 內框遮罩層邏輯：已完成 -> 無遮罩；進行中且未刮開 -> Canvas 刮刮漆；未輪到 -> 鎖頭封條
+      let coverHtml = "";
+      if (!isCompleted) {
+        if (isActiveTarget && !record.scratched) {
+          coverHtml = `<canvas class="scratch-canvas"></canvas>`;
+        } else if (isLocked) {
+          coverHtml = `
+            <div class="locked-cover">
+              <div class="lock-icon">${todayFull ? "🌙" : "🔒"}</div>
+              <span>${todayFull ? "今日已達 15 件上限\n明天再繼續解鎖！" : "先完成上一件任務\n再解鎖這張卡片"}</span>
+            </div>
+          `;
+        }
+      }
+
+      // 底部操作按鈕邏輯
+      let actionBtnsHtml = "";
+      if (isCompleted) {
+        actionBtnsHtml = `<button class="mini-btn photo-btn">📷 編輯手札＆記帳</button>`;
+      } else if (isActiveTarget) {
+        actionBtnsHtml = `
+          <button class="mini-btn complete-now-btn">✅ 完成打卡＆解鎖下一張</button>
+          ${!record.scratched ? `<button class="mini-btn quick-scratch-btn">🪙 幫我刮開</button>` : ""}
+        `;
+      } else {
+        actionBtnsHtml = `<button class="mini-btn locked-hint-btn" style="opacity:0.7;">🔒 尚未解鎖</button>`;
+      }
+
+      card.innerHTML = `
+        <div class="washi-tape"></div>
+        <div class="card-meta">
+          <span>NO.${numStr}</span>
+          <span class="tag-pill ${task.isCustom ? "custom-tag" : ""}">${task.isCustom ? "✨ " + task.category : task.category}</span>
+        </div>
+        <div class="scratch-box">
+          ${isCompleted ? `<div class="done-stamp">✅ 已完成</div>` : ""}
+          ${record.photo ? `<img src="${record.photo}" class="photo-layer" alt="紀念照" /><div class="photo-badge">${task.emoji} ${task.title}</div>` : `
+            <div class="task-emoji">${task.emoji}</div>
+            <div class="task-title">${task.title}</div>
+          `}
+          ${coverHtml}
+        </div>
+        <div class="memory-footer">
+          <div class="memory-caption ${record.note ? "has-note" : ""}">${captionText}</div>
+          ${expenseHtml}
+          <div class="card-actions">${actionBtnsHtml}</div>
+        </div>
+      `;
+
+      // 綁定手動刮刮樂 Canvas（僅限目前唯一開放的進行中卡片）
+      const canvasEl = card.querySelector(".scratch-canvas");
+      if (canvasEl) {
+        setupScratchCanvas(canvasEl, task.id, () => {
+          const prev = savedState[task.id] || {};
+          savedState[task.id] = { ...prev, scratched: true };
+          saveAll();
+          renderCards();
+        });
+      }
+
+      // 輔助刮開銀漆按鈕（仍需完成打卡才會解鎖下一張）
+      const quickScratchBtn = card.querySelector(".quick-scratch-btn");
+      if (quickScratchBtn) {
+        quickScratchBtn.addEventListener("click", () => {
+          const prev = savedState[task.id] || {};
+          savedState[task.id] = { ...prev, scratched: true };
+          saveAll();
+          renderCards();
+        });
+      }
+
+      // 鎖定狀態點擊提醒
+      const lockedCover = card.querySelector(".locked-cover");
+      const lockedHintBtn = card.querySelector(".locked-hint-btn");
+      const warnLocked = () => {
+        if (todayFull) {
+          alert("🌙 今天已經完成 15 件必做清單囉！做完就要等明天再繼續解鎖新卡片，好好休息吧～");
+        } else {
+          alert(`🔒 不可以跳關一次全解鎖喔！請先完成第 #${String(activeTaskId).padStart(4, "0")} 張任務並打卡，才會解鎖這張卡片！`);
+        }
+      };
+      if (lockedCover) lockedCover.addEventListener("click", warnLocked);
+      if (lockedHintBtn) lockedHintBtn.addEventListener("click", warnLocked);
+
+      // 打開完成打卡／編輯手札視窗（僅限已完成或目前進行中的卡片）
+      if (isCompleted || isActiveTarget) {
+        const openEditor = () => {
+          if (isActiveTarget && !savedState[task.id]?.scratched) {
+            alert("🪙 請先用手刮開這張卡片的銀漆，看看今天要做什麼任務吧！");
+            return;
+          }
+          openDiaryModal(task.id, numStr, task.title, !isCompleted);
+        };
+        card.querySelector(".memory-caption").addEventListener("click", openEditor);
+        const actionBtn = card.querySelector(".photo-btn, .complete-now-btn");
+        if (actionBtn) actionBtn.addEventListener("click", openEditor);
+      }
+
+      cardGrid.appendChild(card);
+    });
+
+    const firstNum = pageItems.length ? String(pageItems[0].id).padStart(4, "0") : "0000";
+    const lastNum = pageItems.length ? String(pageItems[pageItems.length - 1].id).padStart(4, "0") : "0000";
+    pageInfo.textContent = `第 ${currentPage} / ${totalPages} 頁（共 ${list.length} 件 · 顯示 #${firstNum} ~ #${lastNum}）`;
+
+    document.querySelectorAll(".chapter-btn").forEach(btn => {
+      const chStart = Number(btn.dataset.page);
+      const isCurrentChapter = currentFilter === "all" && currentMonthFilter === "all" && currentPage >= chStart && currentPage < chStart + 5;
+      btn.classList.toggle("active", isCurrentChapter);
+    });
+
+    updateStats();
+
+    if (highlightId) {
+      const targetEl = document.querySelector(`.polaroid-card[data-id="${highlightId}"]`);
+      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  // 7. 拍照與圖片自動壓縮處理
+  function compressImage(file, callback) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 480;
+        let w = img.width;
+        let h = img.height;
+        if (w > h && w > maxSide) {
+          h = Math.round((h * maxSide) / w);
+          w = maxSide;
+        } else if (h >= w && h > maxSide) {
+          w = Math.round((w * maxSide) / h);
+          h = maxSide;
+        }
+        const tempCanvas = document.createElement("canvas");
+        tempCanvas.width = w;
+        tempCanvas.height = h;
+        tempCanvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        callback(tempCanvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById("photoDropBox").addEventListener("click", () => photoInput.click());
+
+  photoInput.addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    compressImage(file, dataUrl => {
+      pendingPhotoData = dataUrl;
+      photoPreview.src = dataUrl;
+      photoPreview.style.display = "block";
+    });
+  });
+
+  document.getElementById("removePhotoBtn").addEventListener("click", () => {
+    pendingPhotoData = "";
+    photoInput.value = "";
+    photoPreview.style.display = "none";
+  });
+
+  // 8. 回憶手札＋記帳打卡彈窗控制
+  function openDiaryModal(id, numStr, title, isFirstComplete) {
+    editingId = id;
+    const record = savedState[id] || { scratched: true, completed: false, date: "", note: "", photo: "", cost: "", payer: "共同基金", costNote: "" };
+    document.getElementById("modalTitle").textContent = `#${numStr} ${title}`;
+    document.getElementById("saveDiaryBtn").textContent = isFirstComplete ? "完成打卡＆解鎖下一張 ✨" : "保存手札修改 ✨";
+    document.getElementById("diaryDate").value = record.date || getTodayStr();
+    document.getElementById("diaryCost").value = record.cost ? record.cost : "";
+    document.getElementById("diaryPayer").value = record.payer || "共同基金";
+    document.getElementById("diaryCostNote").value = record.costNote || "";
+    document.getElementById("diaryNote").value = record.note || "";
+
+    pendingPhotoData = record.photo || "";
+    photoInput.value = "";
+    if (pendingPhotoData) {
+      photoPreview.src = pendingPhotoData;
+      photoPreview.style.display = "block";
+    } else {
+      photoPreview.style.display = "none";
+    }
+    diaryModal.classList.add("open");
+  }
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => diaryModal.classList.remove("open"));
+
+  document.getElementById("saveDiaryBtn").addEventListener("click", () => {
+    if (!editingId) return;
+    const prev = savedState[editingId] || {};
+    const wasCompleted = Boolean(prev.completed);
+
+    const dateVal = document.getElementById("diaryDate").value || getTodayStr();
+    const noteVal = document.getElementById("diaryNote").value.trim();
+    const costVal = Math.max(0, Number(document.getElementById("diaryCost").value) || 0);
+    const payerVal = document.getElementById("diaryPayer").value;
+    const costNoteVal = document.getElementById("diaryCostNote").value.trim();
+
+    // 首次完成時，要求至少留下心得短句、合照或記帳紀錄之一，代表真的有做完這件事
+    if (!wasCompleted && !noteVal && !pendingPhotoData && costVal <= 0) {
+      alert("✍️ 請先寫下一句完成心得、上傳合照，或記下今天花了多少錢，才能完成打卡並解鎖下一張喔！");
+      return;
+    }
+
+    savedState[editingId] = {
+      scratched: true,
+      completed: true,
+      completedDay: prev.completedDay || getTodayStr(),
+      date: dateVal,
+      note: noteVal,
+      photo: pendingPhotoData,
+      cost: costVal,
+      payer: payerVal,
+      costNote: costNoteVal
+    };
+    saveAll();
+    diaryModal.classList.remove("open");
+
+    const todayDone = getTodayCompletedCount();
+    const nextActiveId = getCurrentUnlockedTaskId();
+
+    if (!wasCompleted) {
+      if (todayDone >= DAILY_LIMIT) {
+        renderCards(editingId);
+        triggerEncouragement(null, null, true);
+      } else if (nextActiveId) {
+        currentPage = Math.ceil(nextActiveId / PAGE_SIZE);
+        renderCards(nextActiveId);
+        triggerEncouragement();
+      } else {
+        renderCards(editingId);
+        triggerEncouragement();
+      }
+    } else {
+      renderCards(editingId);
+      triggerEncouragement("📸 手札與記帳已更新！", "這張拍立得的回憶與花費紀錄都更新好囉！");
+    }
+  });
+
+  // 9. 每月約會記帳總覽視窗
+  function renderMonthlyLedger(targetMonth) {
+    activeLedgerMonth = targetMonth;
+    const monthInput = document.getElementById("ledgerMonthInput");
+    monthInput.value = targetMonth || "";
+
+    const all = getAllTasks();
+    const listEl = document.getElementById("ledgerList");
+    listEl.innerHTML = "";
+
+    let totalCost = 0;
+    let spentRecordsCount = 0;
+    let doneTasksInPeriod = 0;
+    const payerTotals = {};
+
+    all.forEach(task => {
+      const rec = savedState[task.id];
+      if (!rec || !rec.completed) return;
+
+      const recMonth = rec.date ? rec.date.slice(0, 7) : "";
+      const isMatchMonth = !targetMonth || recMonth === targetMonth;
+      if (!isMatchMonth) return;
+
+      doneTasksInPeriod++;
+      const amt = Number(rec.cost) || 0;
+      const payerName = rec.payer || "共同基金";
+
+      if (amt > 0) {
+        totalCost += amt;
+        spentRecordsCount++;
+        payerTotals[payerName] = (payerTotals[payerName] || 0) + amt;
+      }
+
+      if (amt > 0 || targetMonth) {
+        const item = document.createElement("div");
+        item.className = "ledger-item";
+        item.innerHTML = `
+          <div>
+            <strong>#${String(task.id).padStart(4, "0")} ${task.emoji} ${task.title}</strong>
+            <div style="font-size:11.5px; color:var(--ink-soft); margin-top:2px;">
+              ${rec.date || "未填日期"} · ${payerName}${rec.costNote ? " · " + rec.costNote : ""}
+            </div>
+          </div>
+          <div class="amount">${amt > 0 ? "NT$ " + amt.toLocaleString() : "NT$ 0"}</div>
+        `;
+        item.addEventListener("click", () => {
+          ledgerModal.classList.remove("open");
+          currentFilter = "all";
+          currentMonthFilter = "all";
+          monthFilterSelect.value = "all";
+          document.querySelectorAll(".btn-filter").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+          currentPage = Math.ceil(task.id / PAGE_SIZE);
+          renderCards(task.id);
+        });
+        listEl.appendChild(item);
+      }
+    });
+
+    document.getElementById("ledgerSumLabel").textContent = targetMonth ? `${targetMonth} 花費總計` : "全部月份花費總計";
+    document.getElementById("ledgerTaskLabel").textContent = targetMonth ? `${targetMonth} 完成件數` : "累計完成件數";
+    document.getElementById("ledgerTotalAmount").textContent = `NT$ ${totalCost.toLocaleString()}`;
+    document.getElementById("ledgerDoneCount").textContent = `${doneTasksInPeriod} 件`;
+    document.getElementById("ledgerAvgAmount").textContent = spentRecordsCount > 0
+      ? `NT$ ${Math.round(totalCost / spentRecordsCount).toLocaleString()}`
+      : "NT$ 0";
+
+    const breakdownEl = document.getElementById("payerBreakdown");
+    const payerEntries = Object.entries(payerTotals);
+    if (payerEntries.length > 0) {
+      breakdownEl.innerHTML = payerEntries
+        .map(([k, v]) => `<span class="payer-tag">${k}：NT$ ${v.toLocaleString()}</span>`)
+        .join("");
+    } else {
+      breakdownEl.innerHTML = `<span style="color:var(--ink-soft);">尚無金額分攤統計</span>`;
+    }
+
+    if (listEl.children.length === 0) {
+      const label = targetMonth ? `${targetMonth} 月份` : "目前";
+      listEl.innerHTML = `<div style="text-align:center; color:var(--ink-soft); padding:20px; font-size:13px;">${label}還沒有約會與花費紀錄喔～<br>完成任務打卡時就能順手記下今天花了多少錢！</div>`;
+    }
+  }
+
+  function shiftMonth(ym, delta) {
+    const base = ym || getCurrentMonthStr();
+    const [yStr, mStr] = base.split("-");
+    const d = new Date(Number(yStr), Number(mStr) - 1 + delta, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  }
+
+  document.getElementById("openLedgerBtn").addEventListener("click", () => {
+    renderMonthlyLedger(getCurrentMonthStr());
+    ledgerModal.classList.add("open");
+  });
+
+  document.getElementById("openThisMonthPill").addEventListener("click", () => {
+    renderMonthlyLedger(getCurrentMonthStr());
+    ledgerModal.classList.add("open");
+  });
+
+  document.getElementById("openLedgerPill").addEventListener("click", () => {
+    renderMonthlyLedger("");
+    ledgerModal.classList.add("open");
+  });
+
+  document.getElementById("ledgerMonthInput").addEventListener("change", e => renderMonthlyLedger(e.target.value));
+  document.getElementById("prevMonthBtn").addEventListener("click", () => renderMonthlyLedger(shiftMonth(activeLedgerMonth, -1)));
+  document.getElementById("nextMonthBtn").addEventListener("click", () => renderMonthlyLedger(shiftMonth(activeLedgerMonth, 1)));
+  document.getElementById("showAllMonthsBtn").addEventListener("click", () => renderMonthlyLedger(""));
+  document.getElementById("closeLedgerBtn").addEventListener("click", () => ledgerModal.classList.remove("open"));
+
+  // 10. 新增第 1001+ 件專屬清單彈窗控制
+  document.getElementById("openAddBtn").addEventListener("click", () => {
+    const nextNum = getAllTasks().length + 1;
+    document.getElementById("addModalTitle").textContent = `➕ 新增第 #${String(nextNum).padStart(4, "0")} 件戀愛必做清單`;
+    document.getElementById("newTaskTitle").value = "";
+    addModal.classList.add("open");
+  });
+
+  document.getElementById("closeAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
+
+  document.querySelectorAll(".emoji-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".emoji-chip").forEach(c => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      selectedNewEmoji = chip.textContent;
+    });
+  });
+
+  document.getElementById("confirmAddBtn").addEventListener("click", () => {
+    const titleVal = document.getElementById("newTaskTitle").value.trim();
+    if (!titleVal) {
+      alert("請輸入想一起完成的必做清單內容喔！");
+      return;
+    }
+    const newId = getAllTasks().length + 1;
+    const catVal = document.getElementById("newTaskCat").value;
+    customTasks.push({
+      id: newId,
+      category: catVal,
+      emoji: selectedNewEmoji,
+      title: titleVal,
+      isCustom: true
+    });
+    saveAll();
+    addModal.classList.remove("open");
+
+    currentFilter = "all";
+    currentMonthFilter = "all";
+    monthFilterSelect.value = "all";
+    document.querySelectorAll(".btn-filter").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+    currentPage = Math.ceil(newId / PAGE_SIZE);
+    renderCards(newId);
+    triggerEncouragement("🌟 新的戀愛心願已加入清單！", `第 #${String(newId).padStart(4, "0")} 張專屬心願已排進手札，按部就班完成就能解鎖囉！`);
+  });
+
+  // 11. 前往目前進行中的那一張卡片
+  document.getElementById("gotoActiveBtn").addEventListener("click", () => {
+    const activeId = getCurrentUnlockedTaskId();
+    if (!activeId) {
+      if (getTodayCompletedCount() >= DAILY_LIMIT) {
+        alert("🌙 今天已經完成 15 件必做清單啦！好好休息，明天再繼續解鎖新卡片吧～");
+      } else {
+        alert("👑 全部清單都已經完成囉！快按「➕ 新增專屬清單」繼續新增吧！");
+      }
+      return;
+    }
+    currentFilter = "all";
+    currentMonthFilter = "all";
+    monthFilterSelect.value = "all";
+    document.querySelectorAll(".btn-filter").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+    currentPage = Math.ceil(activeId / PAGE_SIZE);
+    renderCards(activeId);
+  });
+
+  // 輸入編號跳轉
+  function jumpToId() {
+    const maxId = getAllTasks().length;
+    const val = Number(document.getElementById("jumpInput").value);
+    if (!val || val < 1 || val > maxId) return;
+    currentFilter = "all";
+    currentMonthFilter = "all";
+    monthFilterSelect.value = "all";
+    document.querySelectorAll(".btn-filter").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+    currentPage = Math.ceil(val / PAGE_SIZE);
+    renderCards(val);
+  }
+
+  document.getElementById("jumpBtn").addEventListener("click", jumpToId);
+  document.getElementById("jumpInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") jumpToId();
+  });
+
+  // 主畫面月份下拉篩選
+  monthFilterSelect.addEventListener("change", e => {
+    currentMonthFilter = e.target.value;
+    currentPage = 1;
+    renderCards();
+  });
+
+  // 章節按鈕
+  document.querySelectorAll(".chapter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentFilter = "all";
+      currentMonthFilter = "all";
+      monthFilterSelect.value = "all";
+      document.querySelectorAll(".btn-filter").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      currentPage = Number(btn.dataset.page);
+      renderCards();
+    });
+  });
+
+  // 狀態篩選按鈕
+  document.querySelectorAll(".btn-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".btn-filter").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      currentPage = 1;
+      renderCards();
+    });
+  });
+
+  // 上一頁 / 下一頁
+  document.getElementById("prevPageBtn").addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderCards();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  document.getElementById("nextPageBtn").addEventListener("click", () => {
+    const totalPages = Math.max(1, Math.ceil(getFilteredTasks().length / PAGE_SIZE));
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderCards();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  // 初始渲染
+  renderCards();
+</script>
+</body>
+</html>
