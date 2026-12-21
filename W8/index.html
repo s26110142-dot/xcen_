@@ -466,3 +466,767 @@
       font-size: 0.73rem;
       color: #5b81a6;
       background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-add-item {
+      width: 100%;
+      background: var(--baby-light);
+      color: var(--baby-deep);
+      border: 1.5px dashed var(--baby-main);
+      padding: 9px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .btn-add-item:hover {
+      background: var(--baby-soft);
+    }
+
+    /* 溫柔 10 分鐘提醒 Toast 彈窗 */
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 200;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #fff;
+      border: 2px solid var(--baby-main);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 30px rgba(70, 120, 168, 0.22);
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .toast-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--baby-deep);
+      margin-bottom: 5px;
+      padding-right: 20px;
+    }
+
+    .toast-msg {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .toast-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: transparent;
+      color: #a0b4c7;
+      font-size: 0.9rem;
+    }
+
+    /* 新增/編輯行程彈窗 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(67, 82, 97, 0.3);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 28px;
+      padding: 24px;
+      width: 100%;
+      max-width: 440px;
+      border: 2px solid var(--baby-soft);
+      box-shadow: 0 18px 40px rgba(70, 120, 168, 0.22);
+    }
+
+    .modal h2 {
+      color: var(--baby-deep);
+      font-size: 1.22rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--baby-soft);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      outline: none;
+      background: #fbfdff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--baby-main);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lavender-bg);
+      padding: 8px 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--lavender-text);
+      font-weight: 700;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--baby-main);
+    }
+
+    .editor-highlight {
+      background: #eff6ff;
+      border: 1.5px dashed var(--baby-main);
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 頂部區域：標題可改「去哪裡玩」，小標題固定「重點不是去哪裡，而是和誰一起去」 -->
+    <header class="header">
+      <div class="title-group">
+        <h1>
+          ☁️
+          <input id="tripPlace" class="place-input" type="text" value="沖繩海邊小旅行" placeholder="點擊輸入要去哪裡玩" title="點擊可自由更改去哪裡玩" />
+        </h1>
+        <p class="fixed-subtitle">💙 重點不是去哪裡，而是和誰一起去。</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-remind-bar" onclick="enableNotificationAndTest()">🔔 試聽10分鐘溫柔提醒</button>
+        <button class="btn-primary" onclick="addDay()">＋ 新增一天</button>
+        <button class="btn-soft" onclick="resetTrip()">✨ 開始新旅行</button>
+      </div>
+    </header>
+
+    <!-- 旅伴名單（用於 AA 制計算） -->
+    <section class="companions-box">
+      <span class="companions-label">🧸 這次同行的旅伴（AA制平分人數）：</span>
+      <input
+        id="companionsInput"
+        class="companions-input"
+        type="text"
+        placeholder="請用逗號分隔名字，例如：小安, 朵朵"
+      />
+      <span class="companions-tip">（名字改完會自動重算 AA 制喔！）</span>
+    </section>
+
+    <!-- 即時總結列 -->
+    <section class="summary-bar">
+      <div class="summary-card">
+        <div class="summary-label">🗓️ 一起玩多久</div>
+        <div class="summary-value" id="totalDays">0 天</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">🎈 共同小期待</div>
+        <div class="summary-value" id="totalItems">0 個小期待</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">💰 整趟總花費</div>
+        <div class="summary-value" id="totalCost">NT$ 0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">🤝 AA制總額</div>
+        <div class="summary-value" id="totalAA">NT$ 0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">🎁 請客總額</div>
+        <div class="summary-value" id="totalTreat">NT$ 0</div>
+      </div>
+    </section>
+
+    <!-- 每個人該付多少錢（AA制 + 請客） -->
+    <section class="split-summary">
+      <h3>💙 分帳溫柔小結算（AA制 + 各自請客）</h3>
+      <div class="split-grid" id="splitGrid"></div>
+    </section>
+
+    <!-- 行程規劃板 -->
+    <main class="board" id="board"></main>
+
+    <footer class="footer-note">
+      ☁️ 所有資料都會自動儲存在瀏覽器裡！點擊卡片右上角的「✏️」修改後，會自動標記是誰更改過的喔 ♡
+    </footer>
+  </div>
+
+  <!-- 溫柔提醒彈窗容器 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 新增／編輯行程彈窗 -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2 id="modalTitle">新增行程小卡片</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>時間（例如 14:30）</label>
+          <input type="time" id="itemTime" />
+        </div>
+        <div class="form-group">
+          <label>預估費用 (NT$)</label>
+          <input type="number" id="itemCost" placeholder="0" min="0" />
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="itemRemind" checked />
+        🔔 開始前 10 分鐘溫柔提醒我們出發
+      </label>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>付款方式</label>
+          <select id="itemSplitType" onchange="toggleTreatNameInput()">
+            <option value="aa">🤝 AA制（大家平分）</option>
+            <option value="treat">🎁 請客（指定人付錢）</option>
+          </select>
+        </div>
+        <div class="form-group" id="treatNameGroup" style="display: none;">
+          <label>誰請客？（可打名字）</label>
+          <input type="text" id="itemTreatBy" placeholder="例如：小安" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>行程名稱</label>
+        <input type="text" id="itemTitle" placeholder="例如：一起去看海吹吹風" />
+      </div>
+      <div class="form-group">
+        <label>給彼此的溫柔小備註</label>
+        <textarea id="itemNote" rows="2" placeholder="例如：只要跟你們在一起，發呆也覺得很幸福 ♡"></textarea>
+      </div>
+
+      <!-- 編輯時顯示：標記誰更改過 -->
+      <div class="editor-highlight" id="editorNameGroup" style="display: none;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label>✍️ 這次是誰更改行程的？（會標記在卡片上）</label>
+          <input type="text" id="itemEditedBy" placeholder="例如：小安 或 朵朵" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-soft" onclick="closeModal()">先取消</button>
+        <button class="btn-primary" id="saveBtn" onclick="saveItem()">放進行程 ♡</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'baby_blue_trip_board_v7';
+
+    const warmMessages = [
+      '再過 10 分鐘就要一起去「{title}」囉～不急不急，整理一下包包、深呼吸，慢慢享受彼此的陪伴吧 ♡',
+      '溫柔小提醒：距離「{title}」還有 10 分鐘！記得帶上水瓶、手機，還有對彼此的微笑 ☁️',
+      '叮咚！「{title}」還有 10 分鐘就開始囉，能一起出門玩本身就是最幸福的小事 💙',
+      '準備好了嗎？10 分鐘後要去「{title}」啦，有對的人在身邊，哪裡都是好天氣 ✨'
+    ];
+
+    const defaultData = {
+      tripPlace: '沖繩海邊小旅行',
+      companions: '小安, 朵朵',
+      days: [
+        {
+          id: 'd1',
+          title: 'Day 1｜輕輕啟程',
+          items: [
+            {
+              id: 'i1', time: '10:30', remind: true, title: '車站集合・給彼此一個微笑',
+              cost: 1200, splitType: 'aa', treatBy: '',
+              note: '把日常的忙碌先放在家裡，這幾天我們只要負責陪彼此開心就好。',
+              lastEditedBy: '', lastEditedAt: ''
+            },
+            {
+              id: 'i2', time: '13:30', remind: true, title: '藍白小店喝杯海鹽拿鐵',
+              cost: 460, splitType: 'treat', treatBy: '小安',
+              note: '謝謝小安請客！跟好朋友聊天時，咖啡好像特別甜 ♡',
+              lastEditedBy: '小安', lastEditedAt: '13:10'
+            }
+          ]
+        },
+        {
+          id: 'd2',
+          title: 'Day 2｜慢慢散步',
+          items: [
+            {
+              id: 'i3', time: '10:00', remind: true, title: '睡到自然醒的早午餐',
+              cost: 640, splitType: 'aa', treatBy: '',
+              note: '沒有鬧鐘的早晨最幸福了，多賴床十分鐘完全沒關係！',
+              lastEditedBy: '', lastEditedAt: ''
+            },
+            {
+              id: 'i4', time: '15:30', remind: true, title: '一起去海邊吹風拍合照',
+              cost: 300, splitType: 'treat', treatBy: '朵朵',
+              note: '朵朵請大家吃冰淇淋！最重要的不是海有多藍，是我們都在這裡 ✨',
+              lastEditedBy: '朵朵', lastEditedAt: '14:40'
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+    let currentDayId = null;
+    let editingItemId = null;
+    const remindedTodaySet = new Set();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultData));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getCompanionList() {
+      return state.companions
+        .split(/[,，、]/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function toggleTreatNameInput() {
+      const type = document.getElementById('itemSplitType').value;
+      document.getElementById('treatNameGroup').style.display = type === 'treat' ? 'block' : 'none';
+    }
+
+    function getNowTimeText() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function playGentleChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    function showToast(title, msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `
+        <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
+        <div class="toast-title">${escapeHtml(title)}</div>
+        <div class="toast-msg">${escapeHtml(msg)}</div>
+      `;
+      container.appendChild(el);
+      playGentleChime();
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body: msg });
+      }
+    }
+
+    function enableNotificationAndTest() {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+      }
+      showToast(
+        '🔔 10 分鐘溫柔提醒已準備好囉！',
+        '之後只要距離行程開始剩下 10 分鐘，我就會這樣輕輕叫你們～記得享受相處的每一刻 ♡'
+      );
+    }
+
+    function checkUpcomingReminders() {
+      const now = new Date();
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+
+      state.days.forEach(day => {
+        day.items.forEach(item => {
+          if (!item.remind || !item.time || !item.time.includes(':')) return;
+          const [h, m] = item.time.split(':').map(Number);
+          if (isNaN(h) || isNaN(m)) return;
+
+          const itemMinutes = h * 60 + m;
+          const diff = itemMinutes - nowMinutes;
+          const uniqueKey = `${dateKey}-${item.id}-${item.time}`;
+
+          if (diff > 0 && diff <= 10 && !remindedTodaySet.has(uniqueKey)) {
+            remindedTodaySet.add(uniqueKey);
+            const template = warmMessages[Math.floor(Math.random() * warmMessages.length)];
+            const msg = template.replace('{title}', item.title);
+            showToast(`⏰ 還有 ${diff} 分鐘｜${item.time}`, msg);
+          }
+        });
+      });
+    }
+
+    function render() {
+      document.getElementById('tripPlace').value = state.tripPlace;
+      document.getElementById('companionsInput').value = state.companions;
+
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+
+      let totalItems = 0;
+      let totalCost = 0;
+      let totalAA = 0;
+      let totalTreat = 0;
+      const treatMap = {};
+
+      state.days.forEach((day) => {
+        let dayCost = 0;
+
+        const cardsHtml = day.items.map(item => {
+          const cost = Number(item.cost || 0);
+          dayCost += cost;
+          totalCost += cost;
+          totalItems += 1;
+
+          let splitBadge = '';
+          if (item.splitType === 'treat') {
+            totalTreat += cost;
+            const payer = (item.treatBy || '神秘金主').trim();
+            treatMap[payer] = (treatMap[payer] || 0) + cost;
+            splitBadge = `<span class="split-tag-treat">🎁 ${escapeHtml(payer)} 請客</span>`;
+          } else {
+            totalAA += cost;
+            splitBadge = `<span class="split-tag-aa">🤝 AA制</span>`;
+          }
+
+          const remindBadge = item.remind
+            ? `<span class="remind-tag">🔔 前10分提醒</span>`
+            : '';
+
+          const editedBadge = item.lastEditedBy
+            ? `<div class="edited-meta">✏️ 最後由 <strong>${escapeHtml(item.lastEditedBy)}</strong> ${item.lastEditedAt ? `在 ${escapeHtml(item.lastEditedAt)}` : ''} 調整過</div>`
+            : '';
+
+          return `
+            <article class="card">
+              <div class="card-top">
+                <div class="badges">
+                  <span class="time-tag">${escapeHtml(item.time || '隨時')}</span>
+                  <span class="cost-tag">NT$ ${cost.toLocaleString()}</span>
+                  ${splitBadge}
+                  ${remindBadge}
+                </div>
+                <div class="card-actions">
+                  <button class="btn-icon edit" title="修改這個行程" onclick="openEditModal('${day.id}', '${item.id}')">✏️</button>
+                  <button class="btn-icon del" title="刪除這個行程" onclick="deleteItem('${day.id}', '${item.id}')">✕</button>
+                </div>
+              </div>
+              <div class="card-title">${escapeHtml(item.title)}</div>
+              ${item.note ? `<div class="card-note">${escapeHtml(item.note)}</div>` : ''}
+              ${editedBadge}
+            </article>
+          `;
+        }).join('');
+
+        const col = document.createElement('section');
+        col.className = 'day-column';
+        col.innerHTML = `
+          <div class="column-header">
+            <div class="column-title-wrap">
+              <span class="column-title">${escapeHtml(day.title)}</span>
+              <span class="column-subtotal">本日小計：NT$ ${dayCost.toLocaleString()}</span>
+            </div>
+            ${state.days.length > 1 ? `<button class="btn-del-day" onclick="deleteDay('${day.id}')">刪除這天</button>` : ''}
+          </div>
+          ${cardsHtml}
+          <button class="btn-add-item" onclick="openAddModal('${day.id}', '${escapeHtml(day.title)}')">＋ 新增這天的行程</button>
+        `;
+
+        board.appendChild(col);
+      });
+
+      document.getElementById('totalDays').textContent = `${state.days.length} 天`;
+      document.getElementById('totalItems').textContent = `${totalItems} 個小期待`;
+      document.getElementById('totalCost').textContent = `NT$ ${totalCost.toLocaleString()}`;
+      document.getElementById('totalAA').textContent = `NT$ ${totalAA.toLocaleString()}`;
+      document.getElementById('totalTreat').textContent = `NT$ ${totalTreat.toLocaleString()}`;
+
+      const companions = getCompanionList();
+      const allNames = Array.from(new Set([...companions, ...Object.keys(treatMap)]));
+      const aaShare = companions.length > 0 ? Math.round(totalAA / companions.length) : 0;
+
+      const splitGrid = document.getElementById('splitGrid');
+      if (allNames.length === 0) {
+        splitGrid.innerHTML = `<div class="split-person-detail">請在上方輸入旅伴名字，系統就會自動幫大家算好 AA 制喔 ♡</div>`;
+      } else {
+        splitGrid.innerHTML = allNames.map(name => {
+          const isInAA = companions.includes(name);
+          const myAA = isInAA ? aaShare : 0;
+          const myTreat = treatMap[name] || 0;
+          const myTotal = myAA + myTreat;
+          return `
+            <div class="split-person-card">
+              <div class="split-person-name">🧸 ${escapeHtml(name)}</div>
+              <div class="split-person-total">共應付 NT$ ${myTotal.toLocaleString()}</div>
+              <div class="split-person-detail">
+                AA制：NT$ ${myAA.toLocaleString()} ｜ 請客：NT$ ${myTreat.toLocaleString()}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.getElementById('tripPlace').addEventListener('input', (e) => {
+      state.tripPlace = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('companionsInput').addEventListener('input', (e) => {
+      state.companions = e.target.value;
+      saveState();
+      render();
+    });
+
+    function addDay() {
+      const nextNum = state.days.length + 1;
+      state.days.push({
+        id: 'd' + Date.now(),
+        title: `Day ${nextNum}｜自由探索`,
+        items: []
+      });
+      saveState();
+      render();
+    }
+
+    function deleteDay(dayId) {
+      if (confirm('確定要刪除這一天和裡面的行程嗎？')) {
+        state.days = state.days.filter(d => d.id !== dayId);
+        state.days.forEach((d, idx) => {
+          const suffix = d.title.includes('｜') ? d.title.split('｜')[1] : '美好一天';
+          d.title = `Day ${idx + 1}｜${suffix}`;
+        });
+        saveState();
+        render();
+      }
+    }
+
+    function openAddModal(dayId, dayTitle) {
+      currentDayId = dayId;
+      editingItemId = null;
+      document.getElementById('modalTitle').textContent = `新增行程到「${dayTitle}」`;
+      document.getElementById('saveBtn').textContent = '放進行程 ♡';
+      document.getElementById('itemTime').value = '';
+      document.getElementById('itemCost').value = '';
+      document.getElementById('itemRemind').checked = true;
+      document.getElementById('itemSplitType').value = 'aa';
+      document.getElementById('itemTreatBy').value = '';
+      document.getElementById('itemTitle').value = '';
+      document.getElementById('itemNote').value = '';
+      document.getElementById('editorNameGroup').style.display = 'none';
+      toggleTreatNameInput();
+      document.getElementById('modalBackdrop').classList.add('open');
+      document.getElementById('itemTitle').focus();
+    }
+
+    function openEditModal(dayId, itemId) {
+      const targetDay = state.days.find(d => d.id === dayId);
+      if (!targetDay) return;
+      const item = targetDay.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      currentDayId = dayId;
+      editingItemId = itemId;
+
+      document.getElementById('modalTitle').textContent = `✏️ 修改行程小卡片`;
+      document.getElementById('saveBtn').textContent = '儲存修改 ♡';
+      document.getElementById('itemTime').value = item.time && item.time.includes(':') ? item.time : '';
+      document.getElementById('itemCost').value = item.cost || 0;
+      document.getElementById('itemRemind').checked = !!item.remind;
+      document.getElementById('itemSplitType').value = item.splitType || 'aa';
+      document.getElementById('itemTreatBy').value = item.treatBy || '';
+      document.getElementById('itemTitle').value = item.title || '';
+      document.getElementById('itemNote').value = item.note || '';
+      document.getElementById('itemEditedBy').value = item.lastEditedBy || '';
+      document.getElementById('editorNameGroup').style.display = 'block';
+      toggleTreatNameInput();
+      document.getElementById('modalBackdrop').classList.add('open');
+      document.getElementById('itemTitle').focus();
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      editingItemId = null;
+    }
+
+    function saveItem() {
+      const title = document.getElementById('itemTitle').value.trim();
+      if (!title) {
+        alert('請先幫這個小行程取個名字喔 ♡');
+        return;
+      }
+      const time = document.getElementById('itemTime').value || '隨時';
+      const remind = document.getElementById('itemRemind').checked;
+      const cost = Number(document.getElementById('itemCost').value) || 0;
+      const splitType = document.getElementById('itemSplitType').value;
+      const treatBy = splitType === 'treat' ? (document.getElementById('itemTreatBy').value.trim() || '神秘金主') : '';
+      const note = document.getElementById('itemNote').value.trim();
+
+      const targetDay = state.days.find(d => d.id === currentDayId);
+      if (targetDay) {
+        if (editingItemId) {
+          const item = targetDay.items.find(i => i.id === editingItemId);
+          if (item) {
+            const editor = document.getElementById('itemEditedBy').value.trim() || '貼心旅伴';
+            item.time = time;
+            item.remind = remind;
+            item.title = title;
+            item.cost = cost;
+            item.splitType = splitType;
+            item.treatBy = treatBy;
+            item.note = note;
+            item.lastEditedBy = editor;
+            item.lastEditedAt = getNowTimeText();
+          }
+        } else {
+          targetDay.items.push({
+            id: 'i' + Date.now(),
+            time,
+            remind,
+            title,
+            cost,
+            splitType,
+            treatBy,
+            note,
+            lastEditedBy: '',
+            lastEditedAt: ''
+          });
+        }
+        saveState();
+        render();
+        checkUpcomingReminders();
+      }
+      closeModal();
+    }
+
+    function deleteItem(dayId, itemId) {
+      const targetDay = state.days.find(d => d.id === dayId);
+      if (targetDay) {
+        targetDay.items = targetDay.items.filter(i => i.id !== itemId);
+        saveState();
+        render();
+      }
+    }
+
+    function resetTrip() {
+      if (confirm('要開始規劃一趟全新的旅行嗎？（這會清空目前的行程喔）')) {
+        state = {
+          tripPlace: '下一個想去的地方',
+          companions: state.companions || '小安, 朵朵',
+          days: [
+            { id: 'd' + Date.now(), title: 'Day 1｜出發去見彼此', items: [] }
+          ]
+        };
+        remindedTodaySet.clear();
+        saveState();
+        render();
+      }
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    render();
+    checkUpcomingReminders();
+    setInterval(checkUpcomingReminders, 20000);
+  </script>
+</body>
+</html>
